@@ -16,6 +16,7 @@
       --muted: #64748b;
       --border: #cbd5e1;
       --danger: #dc2626;
+      --danger-hover: #b91c1c;
       --danger-soft: #fee2e2;
       --success: #15803d;
       --success-soft: #dcfce7;
@@ -103,8 +104,15 @@
       margin-bottom: 24px;
     }
 
+    /* Form Controls */
     .form-group {
       margin-bottom: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
     }
 
     label {
@@ -114,20 +122,41 @@
       font-size: 0.95rem;
     }
 
+    .field-hint {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
     input[type="email"],
     input[type="password"],
-    input[type="text"] {
+    input[type="text"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="number"],
+    input[type="search"],
+    textarea,
+    select {
       width: 100%;
-      min-height: 50px;
-      padding: 12px 14px;
+      min-height: 48px;
+      padding: 11px 14px;
       font-size: 1rem;
+      font-family: inherit;
       border: 2px solid var(--border);
       border-radius: 10px;
       background: #fff;
       color: var(--text);
     }
 
-    input:focus {
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
       outline: none;
       border-color: var(--primary);
     }
@@ -138,14 +167,15 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 52px;
-      padding: 12px 20px;
+      min-height: 48px;
+      padding: 10px 18px;
       font-size: 1rem;
       font-weight: 600;
       border: none;
       border-radius: 12px;
       cursor: pointer;
       transition: background-color 0.15s ease, transform 0.05s ease;
+      text-decoration: none;
     }
 
     .btn:active {
@@ -160,23 +190,42 @@
     .btn-primary {
       background: var(--primary);
       color: #ffffff;
-      width: 100%;
     }
 
     .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
     }
 
+    .btn-full {
+      width: 100%;
+    }
+
     .btn-outline {
       background: #ffffff;
       color: var(--text);
       border: 2px solid var(--border);
-      min-height: 44px;
-      padding: 8px 16px;
     }
 
     .btn-outline:hover {
       background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 2px solid #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      border-radius: 9px;
     }
 
     /* Alert Boxes */
@@ -210,6 +259,22 @@
       text-align: center;
       font-size: 0.85rem;
       color: var(--muted);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      z-index: 2000;
     }
 
     /* Main App Layout */
@@ -260,20 +325,18 @@
     }
 
     /* Big Navigation Tabs */
-    .nav-bar {
+    .nav-wrap {
       background: var(--card);
       border-bottom: 1px solid #e2e8f0;
+    }
+
+    .nav-bar {
       padding: 12px 16px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
       gap: 10px;
       max-width: 1100px;
       margin: 0 auto;
-    }
-
-    .nav-wrap {
-      background: var(--card);
-      border-bottom: 1px solid #e2e8f0;
     }
 
     .nav-btn {
@@ -308,13 +371,13 @@
     .main-container {
       max-width: 1100px;
       margin: 24px auto;
-      padding: 0 16px 48px;
+      padding: 0 16px 60px;
     }
 
     .card {
       background: var(--card);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 22px;
       border: 1px solid #e2e8f0;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
       margin-bottom: 20px;
@@ -325,13 +388,18 @@
       margin-bottom: 8px;
     }
 
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
     .muted {
       color: var(--muted);
     }
 
     .status-box {
       margin-top: 16px;
-      padding: 16px;
+      padding: 14px 16px;
       border-radius: 12px;
       border: 1px solid #e2e8f0;
       background: #f8fafc;
@@ -347,6 +415,34 @@
       background: var(--danger-soft);
       border-color: #fecaca;
       color: var(--danger);
+    }
+
+    /* Dashboard Stats & Quick Tiles */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 4px;
     }
 
     .quick-grid {
@@ -380,11 +476,234 @@
       font-size: 0.9rem;
       color: var(--muted);
     }
+
+    /* Section Header Bar */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .search-bar-wrap {
+      margin-bottom: 18px;
+    }
+
+    /* Patient Cards List */
+    .patient-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .patient-row {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .patient-row:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .patient-main h3 {
+      font-size: 1.12rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .patient-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-note {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+
+    /* Patient Detail View */
+    .detail-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .info-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .info-value {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 3px;
+      word-break: break-word;
+    }
+
+    .notes-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .notes-banner strong {
+      color: var(--warning);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Treatment History List */
+    .treatment-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .treatment-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .treatment-item {
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .treatment-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .treatment-date {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.92rem;
+    }
+
+    .treatment-procedure {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    /* Modal Popup */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1500;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 580px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
 
-  <!-- 1. LOADING SCREEN (shown briefly while checking login status) -->
+  <!-- 1. LOADING SCREEN -->
   <div id="loading-screen" class="center-screen">
     <div style="text-align: center;">
       <div class="spinner"></div>
@@ -416,7 +735,7 @@
           <input type="password" id="login-password" required autocomplete="current-password" placeholder="Enter password" />
         </div>
 
-        <button type="submit" id="login-btn" class="btn btn-primary">
+        <button type="submit" id="login-btn" class="btn btn-primary btn-full">
           Sign In
         </button>
       </form>
@@ -427,7 +746,7 @@
     </div>
   </div>
 
-  <!-- 3. MAIN CLINIC APP (only visible after staff login) -->
+  <!-- 3. MAIN CLINIC APP -->
   <div id="app-screen" class="hidden">
     <header class="topbar">
       <div class="topbar-brand">
@@ -451,21 +770,36 @@
     </div>
 
     <main class="main-container">
-      <!-- Dashboard Tab -->
+      <!-- DASHBOARD TAB -->
       <section id="tab-dashboard" class="tab-panel">
         <div class="card">
-          <h2>Welcome to Your Clinic App</h2>
-          <p class="muted">You are securely signed in as staff. Patient records and appointments will only ever load when logged in.</p>
+          <h2>Clinic Overview</h2>
+          <p class="muted">Live clinic dashboard — synced securely across your staff devices.</p>
 
           <div id="db-status-box" class="status-box">
-            <strong id="db-status-title">Checking secure database connection...</strong>
+            <strong id="db-status-title">Connecting to secure database...</strong>
             <p id="db-status-detail" style="margin-top: 4px; font-size: 0.92rem;"></p>
           </div>
 
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-label">Total Patients</div>
+              <div class="stat-value" id="stat-total-patients">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Logged Treatments</div>
+              <div class="stat-value" id="stat-total-treatments">0</div>
+            </div>
+          </div>
+
           <div class="quick-grid">
+            <button class="quick-tile" type="button" id="dash-add-patient-btn">
+              <h3>➕ Register New Patient</h3>
+              <p>Open the form right away to add a walk-in or new patient.</p>
+            </button>
             <button class="quick-tile" type="button" data-jump="patients">
-              <h3>👥 Patient Records</h3>
-              <p>Add, search, and view patient profiles &amp; treatments (Step 3).</p>
+              <h3>👥 Browse Patients</h3>
+              <p>Search patient files, medical notes, and treatment history.</p>
             </button>
             <button class="quick-tile" type="button" data-jump="calendar">
               <h3>📅 Appointments</h3>
@@ -475,22 +809,124 @@
               <h3>🔔 Reminders</h3>
               <p>One-tap Email &amp; WhatsApp reminders for tomorrow (Step 5).</p>
             </button>
-            <button class="quick-tile" type="button" data-jump="reports">
-              <h3>📊 Clinic Reports</h3>
-              <p>Printable schedules, monthly totals &amp; CSV export (Step 6).</p>
-            </button>
           </div>
         </div>
       </section>
 
-      <!-- Placeholder Tabs (will be built in Steps 3-6) -->
+      <!-- PATIENTS TAB -->
       <section id="tab-patients" class="tab-panel hidden">
-        <div class="card">
-          <h2>👥 Patient Records</h2>
-          <p class="muted">Ready to build in <strong>Step 3</strong>: add, search, edit patients, and record treatment history.</p>
+        <!-- Sub-view A: Patient List -->
+        <div id="patients-list-view" class="card">
+          <div class="section-header">
+            <div>
+              <h2>👥 Patient Records</h2>
+              <p class="muted" id="patients-count-label">Loading patients...</p>
+            </div>
+            <button id="open-add-patient-btn" class="btn btn-primary" type="button">
+              ➕ Add New Patient
+            </button>
+          </div>
+
+          <div class="search-bar-wrap">
+            <input
+              type="search"
+              id="patient-search"
+              placeholder="🔍 Search by name, phone number, email, or notes..."
+              aria-label="Search patients"
+            />
+          </div>
+
+          <div id="patients-list-container" class="patient-list"></div>
+        </div>
+
+        <!-- Sub-view B: Patient Profile & Treatment History -->
+        <div id="patient-detail-view" class="hidden">
+          <div class="card">
+            <div class="detail-topbar">
+              <button id="back-to-patients-btn" class="btn btn-outline" type="button">
+                ← Back to Patients
+              </button>
+              <div class="detail-actions">
+                <button id="edit-patient-btn" class="btn btn-outline" type="button">✏️ Edit Profile</button>
+                <button id="delete-patient-btn" class="btn btn-danger" type="button">🗑️ Delete</button>
+              </div>
+            </div>
+
+            <h2 id="detail-name" style="font-size: 1.6rem;"></h2>
+
+            <div class="info-grid">
+              <div class="info-box">
+                <div class="info-label">Phone</div>
+                <div class="info-value" id="detail-phone"></div>
+              </div>
+              <div class="info-box">
+                <div class="info-label">Email</div>
+                <div class="info-value" id="detail-email"></div>
+              </div>
+              <div class="info-box">
+                <div class="info-label">Date of Birth</div>
+                <div class="info-value" id="detail-dob"></div>
+              </div>
+            </div>
+
+            <div id="detail-notes-wrap" class="notes-banner hidden">
+              <strong>⚠️ Medical Notes / Allergies</strong>
+              <p id="detail-notes" style="white-space: pre-wrap;"></p>
+            </div>
+          </div>
+
+          <!-- Treatment History Card -->
+          <div class="card">
+            <div class="section-header">
+              <div>
+                <h3>🦷 Treatment History</h3>
+                <p class="muted">Record procedures, tooth details, notes, and fees.</p>
+              </div>
+              <button id="toggle-treatment-form-btn" class="btn btn-primary" type="button">
+                ➕ Log Treatment
+              </button>
+            </div>
+
+            <form id="treatment-form" class="treatment-form hidden">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="tr-date">Date *</label>
+                  <input type="date" id="tr-date" required />
+                </div>
+                <div class="form-group">
+                  <label for="tr-procedure">Treatment / Procedure *</label>
+                  <input type="text" id="tr-procedure" required placeholder="e.g., Scaling & Polishing, Root Canal" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="tr-tooth">Tooth / Area (Optional)</label>
+                  <input type="text" id="tr-tooth" placeholder="e.g., Upper Right Molar (#16)" />
+                </div>
+                <div class="form-group">
+                  <label for="tr-cost">Fee / Amount (Optional)</label>
+                  <input type="text" id="tr-cost" placeholder="e.g., ₹1,500 or $80" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="tr-notes">Doctor / Clinical Notes (Optional)</label>
+                <textarea id="tr-notes" placeholder="Prescription, follow-up advice, observations..."></textarea>
+              </div>
+
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="submit" id="save-treatment-btn" class="btn btn-primary">Save Treatment</button>
+                <button type="button" id="cancel-treatment-btn" class="btn btn-outline">Cancel</button>
+              </div>
+            </form>
+
+            <div id="treatment-list-container" class="treatment-list"></div>
+          </div>
         </div>
       </section>
 
+      <!-- PLACEHOLDER TABS (Steps 4-6) -->
       <section id="tab-calendar" class="tab-panel hidden">
         <div class="card">
           <h2>📅 Appointments &amp; Calendar</h2>
@@ -514,6 +950,57 @@
     </main>
   </div>
 
+  <!-- ADD / EDIT PATIENT MODAL -->
+  <div id="patient-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="patient-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="patient-modal-title">Add New Patient</h2>
+        <button id="close-patient-modal-btn" class="btn btn-outline btn-sm" type="button">✕ Close</button>
+      </div>
+
+      <div id="patient-form-error" class="alert alert-error hidden"></div>
+
+      <form id="patient-form">
+        <input type="hidden" id="pt-id" />
+
+        <div class="form-group">
+          <label for="pt-name">Full Name *</label>
+          <input type="text" id="pt-name" required placeholder="e.g., Priya Sharma" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pt-phone">Phone Number *</label>
+            <input type="tel" id="pt-phone" required placeholder="e.g., +91 98765 43210" />
+            <span class="field-hint">Include country code (like +91) so WhatsApp reminders work smoothly.</span>
+          </div>
+          <div class="form-group">
+            <label for="pt-dob">Date of Birth</label>
+            <input type="date" id="pt-dob" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="pt-email">Email Address</label>
+          <input type="email" id="pt-email" placeholder="patient@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="pt-notes">Medical Notes / Allergies</label>
+          <textarea id="pt-notes" placeholder="e.g., Allergic to Penicillin, diabetic, prefers morning slots..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancel-patient-modal-btn" class="btn btn-outline">Cancel</button>
+          <button type="submit" id="save-patient-btn" class="btn btn-primary">Save Patient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST MESSAGE -->
+  <div id="toast" class="toast hidden"></div>
+
   <!-- Firebase Modular SDK (Free Spark Plan) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -526,9 +1013,12 @@
     import {
       getFirestore,
       collection,
-      getDocs,
-      query,
-      limit
+      doc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     // =====================================================
@@ -537,11 +1027,11 @@
     const CLINIC_NAME = "SmileCare Dental Clinic";
 
     // =====================================================
-    // === STEP 2: PASTE YOUR FIREBASE CONFIG BELOW ===
+    // === PASTE YOUR FIREBASE CONFIG BELOW ===
     // Replace everything inside { ... } with your real values
     // from Firebase -> Project settings -> Your apps
     // =====================================================
-    const firebaseConfig = {
+     const firebaseConfig = {
   apiKey: "AIzaSyAe1CJ27uWu_K8oL4J_UMCywldWaslXFkc",
   authDomain: "app01-dentist.firebaseapp.com",
   projectId: "app01-dentist",
@@ -554,6 +1044,14 @@
     document.title = CLINIC_NAME;
     document.getElementById("login-clinic-name").textContent = CLINIC_NAME;
     document.getElementById("header-clinic-name").textContent = CLINIC_NAME;
+
+    // App State
+    let auth = null;
+    let db = null;
+    let patients = [];
+    let selectedPatientId = null;
+    let unsubscribePatients = null;
+    let toastTimer = null;
 
     // UI Elements
     const loadingScreen = document.getElementById("loading-screen");
@@ -570,14 +1068,95 @@
     const dbStatusBox = document.getElementById("db-status-box");
     const dbStatusTitle = document.getElementById("db-status-title");
     const dbStatusDetail = document.getElementById("db-status-detail");
+    const toastEl = document.getElementById("toast");
 
-    // Check if Firebase config was pasted
+    // Dashboard Elements
+    const statTotalPatients = document.getElementById("stat-total-patients");
+    const statTotalTreatments = document.getElementById("stat-total-treatments");
+
+    // Patients Elements
+    const patientsListView = document.getElementById("patients-list-view");
+    const patientDetailView = document.getElementById("patient-detail-view");
+    const patientsCountLabel = document.getElementById("patients-count-label");
+    const patientSearchInput = document.getElementById("patient-search");
+    const patientsListContainer = document.getElementById("patients-list-container");
+
+    // Detail Elements
+    const detailName = document.getElementById("detail-name");
+    const detailPhone = document.getElementById("detail-phone");
+    const detailEmail = document.getElementById("detail-email");
+    const detailDob = document.getElementById("detail-dob");
+    const detailNotesWrap = document.getElementById("detail-notes-wrap");
+    const detailNotes = document.getElementById("detail-notes");
+    const treatmentForm = document.getElementById("treatment-form");
+    const treatmentListContainer = document.getElementById("treatment-list-container");
+
+    // Modal Elements
+    const patientModal = document.getElementById("patient-modal");
+    const patientModalTitle = document.getElementById("patient-modal-title");
+    const patientForm = document.getElementById("patient-form");
+    const patientFormError = document.getElementById("patient-form-error");
+    const savePatientBtn = document.getElementById("save-patient-btn");
+
+    // Helper Functions
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add("hidden");
+      }, 2800);
+    }
+
+    function todayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return "Not provided";
+      const parts = isoDate.split("-");
+      if (parts.length !== 3) return isoDate;
+      const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      return dt.toLocaleDateString(undefined, {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    function calculateAge(isoDate) {
+      if (!isoDate) return "";
+      const parts = isoDate.split("-");
+      if (parts.length !== 3) return "";
+      const y = Number(parts[0]);
+      const m = Number(parts[1]) - 1;
+      const d = Number(parts[2]);
+      const today = new Date();
+      let age = today.getFullYear() - y;
+      const monthDiff = today.getMonth() - m;
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < d)) {
+        age--;
+      }
+      return age >= 0 ? `${age} yrs` : "";
+    }
+
+    // Initialize Firebase
     const isConfigMissing =
       !firebaseConfig.apiKey ||
       firebaseConfig.apiKey.includes("PASTE_YOUR");
-
-    let auth = null;
-    let db = null;
 
     if (isConfigMissing) {
       loadingScreen.classList.add("hidden");
@@ -589,15 +1168,15 @@
       auth = getAuth(app);
       db = getFirestore(app);
 
-      // Watch login state automatically
       onAuthStateChanged(auth, (user) => {
         loadingScreen.classList.add("hidden");
         if (user) {
           loginScreen.classList.add("hidden");
           appScreen.classList.remove("hidden");
           staffEmailDisplay.textContent = user.email;
-          testDatabaseConnection();
+          startPatientsSync();
         } else {
+          stopAllSyncAndClearData();
           appScreen.classList.add("hidden");
           loginScreen.classList.remove("hidden");
           loginPassword.value = "";
@@ -605,7 +1184,62 @@
       });
     }
 
-    // Handle Staff Login
+    // Real-Time Sync for Patients
+    function startPatientsSync() {
+      if (unsubscribePatients) unsubscribePatients();
+
+      dbStatusBox.className = "status-box";
+      dbStatusTitle.textContent = "Connecting to secure database...";
+      dbStatusDetail.textContent = "";
+
+      unsubscribePatients = onSnapshot(
+        collection(db, "patients"),
+        (snapshot) => {
+          patients = snapshot.docs.map((d) => ({
+            id: d.id,
+            ...d.data()
+          }));
+          patients.sort((a, b) =>
+            (a.name || "").localeCompare(b.name || "", undefined, { sensitivity: "base" })
+          );
+
+          dbStatusBox.className = "status-box ok";
+          dbStatusTitle.textContent = "✅ Secure Database Connected (Live Sync Active)";
+          dbStatusDetail.textContent =
+            "Patient records sync automatically across logged-in clinic devices.";
+
+          updateDashboardStats();
+          renderPatientsList();
+          if (selectedPatientId) {
+            renderPatientDetail(selectedPatientId);
+          }
+        },
+        (err) => {
+          dbStatusBox.className = "status-box fail";
+          dbStatusTitle.textContent = "❌ Database Connection Failed";
+          dbStatusDetail.textContent =
+            "Error: " + (err.code || err.message) +
+            ". Check that Firestore Rules are published.";
+        }
+      );
+    }
+
+    function stopAllSyncAndClearData() {
+      if (unsubscribePatients) {
+        unsubscribePatients();
+        unsubscribePatients = null;
+      }
+      patients = [];
+      selectedPatientId = null;
+      patientsListContainer.innerHTML = "";
+      treatmentListContainer.innerHTML = "";
+      statTotalPatients.textContent = "0";
+      statTotalTreatments.textContent = "0";
+      closePatientModal();
+      showPatientsListSubView();
+    }
+
+    // Login & Logout
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!auth) return;
@@ -627,11 +1261,9 @@
           err.code === "auth/wrong-password" ||
           err.code === "auth/user-not-found"
         ) {
-          message = "Wrong email or password. Please check the account you added in Firebase Authentication.";
+          message = "Wrong email or password. Please check the staff account in Firebase Authentication.";
         } else if (err.code === "auth/unauthorized-domain") {
-          message = "This website address is not authorized yet. Add prathiknk.github.io in Firebase -> Authentication -> Settings -> Authorized domains.";
-        } else if (err.code === "auth/invalid-api-key") {
-          message = "Your Firebase apiKey looks incorrect. Double-check the config you pasted.";
+          message = "This website address is not authorized yet. Add prathiknk.github.io in Firebase Authorized domains.";
         } else if (err.code === "auth/too-many-requests") {
           message = "Too many failed attempts. Please wait a couple of minutes and try again.";
         }
@@ -643,33 +1275,11 @@
       }
     });
 
-    // Handle Log Out
     logoutBtn.addEventListener("click", async () => {
       if (!auth) return;
+      stopAllSyncAndClearData();
       await signOut(auth);
     });
-
-    // Test Firestore Connection (verifies Security Rules allow logged-in staff)
-    async function testDatabaseConnection() {
-      dbStatusBox.className = "status-box";
-      dbStatusTitle.textContent = "Checking secure database connection...";
-      dbStatusDetail.textContent = "";
-
-      try {
-        const q = query(collection(db, "patients"), limit(1));
-        await getDocs(q);
-        dbStatusBox.className = "status-box ok";
-        dbStatusTitle.textContent = "✅ Secure Database Connected!";
-        dbStatusDetail.textContent =
-          "Firestore accepted your staff login and your Security Rules are working properly.";
-      } catch (err) {
-        dbStatusBox.className = "status-box fail";
-        dbStatusTitle.textContent = "❌ Database Connection Failed";
-        dbStatusDetail.textContent =
-          "Error: " + (err.code || err.message) +
-          ". Check that Firestore Database is created and your Step 1 Rules are published.";
-      }
-    }
 
     // Tab Navigation
     const navButtons = document.querySelectorAll(".nav-btn");
@@ -682,6 +1292,9 @@
       tabPanels.forEach((panel) => {
         panel.classList.toggle("hidden", panel.id !== "tab-" + tabName);
       });
+      if (tabName === "patients") {
+        showPatientsListSubView();
+      }
     }
 
     navButtons.forEach((btn) => {
@@ -690,6 +1303,362 @@
 
     document.querySelectorAll("[data-jump]").forEach((tile) => {
       tile.addEventListener("click", () => showTab(tile.dataset.jump));
+    });
+
+    document.getElementById("dash-add-patient-btn").addEventListener("click", () => {
+      showTab("patients");
+      openPatientModal(null);
+    });
+
+    // Dashboard Stats
+    function updateDashboardStats() {
+      statTotalPatients.textContent = String(patients.length);
+      const totalTreatments = patients.reduce(
+        (sum, p) => sum + (Array.isArray(p.treatments) ? p.treatments.length : 0),
+        0
+      );
+      statTotalTreatments.textContent = String(totalTreatments);
+    }
+
+    // Render Patient List
+    function renderPatientsList() {
+      const term = patientSearchInput.value.trim().toLowerCase();
+      const filtered = patients.filter((p) => {
+        if (!term) return true;
+        return (
+          (p.name || "").toLowerCase().includes(term) ||
+          (p.phone || "").toLowerCase().includes(term) ||
+          (p.email || "").toLowerCase().includes(term) ||
+          (p.notes || "").toLowerCase().includes(term)
+        );
+      });
+
+      if (patients.length === 0) {
+        patientsCountLabel.textContent = "No patients added yet.";
+        patientsListContainer.innerHTML = `
+          <div class="empty-state">
+            <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 6px;">No patients in the database yet</p>
+            <p>Tap <strong>➕ Add New Patient</strong> above to register your first patient.</p>
+          </div>
+        `;
+        return;
+      }
+
+      patientsCountLabel.textContent = term
+        ? `Showing ${filtered.length} of ${patients.length} patients`
+        : `${patients.length} registered patient${patients.length === 1 ? "" : "s"}`;
+
+      if (filtered.length === 0) {
+        patientsListContainer.innerHTML = `
+          <div class="empty-state">
+            <p>No patients matched "<strong>${escapeHtml(patientSearchInput.value)}</strong>".</p>
+          </div>
+        `;
+        return;
+      }
+
+      patientsListContainer.innerHTML = filtered
+        .map((p) => {
+          const treatmentCount = Array.isArray(p.treatments) ? p.treatments.length : 0;
+          const age = calculateAge(p.dob);
+          const hasNotes = Boolean((p.notes || "").trim());
+          return `
+            <div class="patient-row" data-open-patient="${escapeHtml(p.id)}" role="button" tabindex="0">
+              <div class="patient-main">
+                <h3>${escapeHtml(p.name)}</h3>
+                <div class="patient-meta">
+                  <span>📞 ${escapeHtml(p.phone || "No phone")}</span>
+                  ${p.email ? `<span>✉️ ${escapeHtml(p.email)}</span>` : ""}
+                  ${age ? `<span>🎂 ${escapeHtml(age)}</span>` : ""}
+                </div>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                ${hasNotes ? `<span class="badge badge-note">⚠️ Notes</span>` : ""}
+                <span class="badge">${treatmentCount} treatment${treatmentCount === 1 ? "" : "s"}</span>
+                <span style="color: var(--primary); font-weight: 700;">Open →</span>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    patientSearchInput.addEventListener("input", renderPatientsList);
+
+    patientsListContainer.addEventListener("click", (e) => {
+      const row = e.target.closest("[data-open-patient]");
+      if (!row) return;
+      openPatientDetail(row.dataset.openPatient);
+    });
+
+    patientsListContainer.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const row = e.target.closest("[data-open-patient]");
+      if (!row) return;
+      e.preventDefault();
+      openPatientDetail(row.dataset.openPatient);
+    });
+
+    // Sub-views inside Patients Tab
+    function showPatientsListSubView() {
+      selectedPatientId = null;
+      patientDetailView.classList.add("hidden");
+      patientsListView.classList.remove("hidden");
+      treatmentForm.classList.add("hidden");
+    }
+
+    function openPatientDetail(patientId) {
+      selectedPatientId = patientId;
+      patientsListView.classList.add("hidden");
+      patientDetailView.classList.remove("hidden");
+      treatmentForm.classList.add("hidden");
+      renderPatientDetail(patientId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderPatientDetail(patientId) {
+      const patient = patients.find((p) => p.id === patientId);
+      if (!patient) {
+        showPatientsListSubView();
+        return;
+      }
+
+      detailName.textContent = patient.name || "Unnamed Patient";
+      detailPhone.textContent = patient.phone || "Not provided";
+      detailEmail.textContent = patient.email || "Not provided";
+
+      if (patient.dob) {
+        const age = calculateAge(patient.dob);
+        detailDob.textContent = age
+          ? `${formatDisplayDate(patient.dob)} (${age})`
+          : formatDisplayDate(patient.dob);
+      } else {
+        detailDob.textContent = "Not provided";
+      }
+
+      if ((patient.notes || "").trim()) {
+        detailNotes.textContent = patient.notes;
+        detailNotesWrap.classList.remove("hidden");
+      } else {
+        detailNotesWrap.classList.add("hidden");
+      }
+
+      // Render treatments newest first
+      const list = Array.isArray(patient.treatments) ? [...patient.treatments] : [];
+      list.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+      if (list.length === 0) {
+        treatmentListContainer.innerHTML = `
+          <div class="empty-state">
+            <p>No treatments recorded yet. Tap <strong>➕ Log Treatment</strong> to add one.</p>
+          </div>
+        `;
+      } else {
+        treatmentListContainer.innerHTML = list
+          .map((tr) => `
+            <div class="treatment-item">
+              <div style="flex: 1; min-width: 220px;">
+                <div class="treatment-head">
+                  <span class="treatment-date">📅 ${escapeHtml(formatDisplayDate(tr.date))}</span>
+                  ${tr.tooth ? `<span class="badge">🦷 ${escapeHtml(tr.tooth)}</span>` : ""}
+                  ${tr.cost ? `<span class="badge" style="background:#e0f2fe; color:#0369a1;">💰 ${escapeHtml(tr.cost)}</span>` : ""}
+                </div>
+                <div class="treatment-procedure">${escapeHtml(tr.procedure)}</div>
+                ${tr.notes ? `<p class="muted" style="margin-top: 6px; white-space: pre-wrap;">${escapeHtml(tr.notes)}</p>` : ""}
+              </div>
+              <button
+                type="button"
+                class="btn btn-danger btn-sm"
+                data-delete-treatment="${escapeHtml(tr.id)}"
+              >
+                Delete
+              </button>
+            </div>
+          `)
+          .join("");
+      }
+    }
+
+    document.getElementById("back-to-patients-btn").addEventListener("click", showPatientsListSubView);
+
+    // Add / Edit Patient Modal
+    function openPatientModal(patient) {
+      patientFormError.classList.add("hidden");
+      patientForm.reset();
+
+      if (patient) {
+        patientModalTitle.textContent = "Edit Patient Profile";
+        savePatientBtn.textContent = "Save Changes";
+        document.getElementById("pt-id").value = patient.id;
+        document.getElementById("pt-name").value = patient.name || "";
+        document.getElementById("pt-phone").value = patient.phone || "";
+        document.getElementById("pt-dob").value = patient.dob || "";
+        document.getElementById("pt-email").value = patient.email || "";
+        document.getElementById("pt-notes").value = patient.notes || "";
+      } else {
+        patientModalTitle.textContent = "Add New Patient";
+        savePatientBtn.textContent = "Save Patient";
+        document.getElementById("pt-id").value = "";
+      }
+
+      patientModal.classList.remove("hidden");
+      document.getElementById("pt-name").focus();
+    }
+
+    function closePatientModal() {
+      patientModal.classList.add("hidden");
+    }
+
+    document.getElementById("open-add-patient-btn").addEventListener("click", () => openPatientModal(null));
+    document.getElementById("close-patient-modal-btn").addEventListener("click", closePatientModal);
+    document.getElementById("cancel-patient-modal-btn").addEventListener("click", closePatientModal);
+
+    patientModal.addEventListener("click", (e) => {
+      if (e.target === patientModal) closePatientModal();
+    });
+
+    document.getElementById("edit-patient-btn").addEventListener("click", () => {
+      const patient = patients.find((p) => p.id === selectedPatientId);
+      if (patient) openPatientModal(patient);
+    });
+
+    patientForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!db) return;
+
+      const id = document.getElementById("pt-id").value;
+      const data = {
+        name: document.getElementById("pt-name").value.trim(),
+        phone: document.getElementById("pt-phone").value.trim(),
+        dob: document.getElementById("pt-dob").value,
+        email: document.getElementById("pt-email").value.trim(),
+        notes: document.getElementById("pt-notes").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+
+      if (!data.name || !data.phone) {
+        patientFormError.textContent = "Please enter both Full Name and Phone Number.";
+        patientFormError.classList.remove("hidden");
+        return;
+      }
+
+      savePatientBtn.disabled = true;
+      savePatientBtn.textContent = "Saving...";
+      patientFormError.classList.add("hidden");
+
+      try {
+        if (id) {
+          await updateDoc(doc(db, "patients", id), data);
+          showToast("Patient profile updated");
+        } else {
+          data.treatments = [];
+          data.createdAt = serverTimestamp();
+          const newDoc = await addDoc(collection(db, "patients"), data);
+          showToast("New patient added");
+          openPatientDetail(newDoc.id);
+        }
+        closePatientModal();
+      } catch (err) {
+        patientFormError.textContent = "Could not save patient: " + (err.message || err.code);
+        patientFormError.classList.remove("hidden");
+      } finally {
+        savePatientBtn.disabled = false;
+        savePatientBtn.textContent = id ? "Save Changes" : "Save Patient";
+      }
+    });
+
+    // Delete Patient
+    document.getElementById("delete-patient-btn").addEventListener("click", async () => {
+      const patient = patients.find((p) => p.id === selectedPatientId);
+      if (!patient) return;
+
+      const ok = confirm(
+        `Delete patient "${patient.name}" and all of their treatment history?\n\nThis cannot be undone.`
+      );
+      if (!ok) return;
+
+      try {
+        await deleteDoc(doc(db, "patients", patient.id));
+        showPatientsListSubView();
+        showToast("Patient deleted");
+      } catch (err) {
+        alert("Could not delete patient: " + (err.message || err.code));
+      }
+    });
+
+    // Treatment History Form
+    document.getElementById("toggle-treatment-form-btn").addEventListener("click", () => {
+      treatmentForm.classList.toggle("hidden");
+      if (!treatmentForm.classList.contains("hidden")) {
+        document.getElementById("tr-date").value = todayISO();
+        document.getElementById("tr-procedure").focus();
+      }
+    });
+
+    document.getElementById("cancel-treatment-btn").addEventListener("click", () => {
+      treatmentForm.reset();
+      treatmentForm.classList.add("hidden");
+    });
+
+    treatmentForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const patient = patients.find((p) => p.id === selectedPatientId);
+      if (!patient) return;
+
+      const saveBtn = document.getElementById("save-treatment-btn");
+      const newEntry = {
+        id: "tr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        date: document.getElementById("tr-date").value || todayISO(),
+        procedure: document.getElementById("tr-procedure").value.trim(),
+        tooth: document.getElementById("tr-tooth").value.trim(),
+        cost: document.getElementById("tr-cost").value.trim(),
+        notes: document.getElementById("tr-notes").value.trim()
+      };
+
+      if (!newEntry.procedure) return;
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Saving...";
+
+      try {
+        const existing = Array.isArray(patient.treatments) ? patient.treatments : [];
+        const updated = [newEntry, ...existing];
+        await updateDoc(doc(db, "patients", patient.id), {
+          treatments: updated,
+          updatedAt: serverTimestamp()
+        });
+        treatmentForm.reset();
+        treatmentForm.classList.add("hidden");
+        showToast("Treatment logged");
+      } catch (err) {
+        alert("Could not save treatment: " + (err.message || err.code));
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save Treatment";
+      }
+    });
+
+    // Delete Individual Treatment
+    treatmentListContainer.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-delete-treatment]");
+      if (!btn) return;
+      const treatmentId = btn.dataset.deleteTreatment;
+      const patient = patients.find((p) => p.id === selectedPatientId);
+      if (!patient) return;
+
+      if (!confirm("Delete this treatment entry?")) return;
+
+      try {
+        const existing = Array.isArray(patient.treatments) ? patient.treatments : [];
+        const updated = existing.filter((t) => t.id !== treatmentId);
+        await updateDoc(doc(db, "patients", patient.id), {
+          treatments: updated,
+          updatedAt: serverTimestamp()
+        });
+        showToast("Treatment entry removed");
+      } catch (err) {
+        alert("Could not remove treatment: " + (err.message || err.code));
+      }
     });
   </script>
 </body>
