@@ -1,173 +1,696 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clinic App</title>
-<style>
-  :root {
-    --primary: #2d6a4f;
-    --primary-dark: #1b4332;
-    --bg: #f1faee;
-    --text: #1d3557;
-    --danger: #d62828;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-  }
-  .screen {
-    display: none;
-    min-height: 100vh;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    padding: 24px;
-  }
-  .screen.active { display: flex; }
-  .card {
-    background: white;
-    border-radius: 16px;
-    padding: 32px;
-    width: 100%;
-    max-width: 420px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
-  }
-  h1 { font-size: 28px; margin-top: 0; text-align: center; }
-  label { display:block; font-size:18px; margin-top:16px; margin-bottom:6px; font-weight:bold; }
-  input {
-    width: 100%;
-    padding: 16px;
-    font-size: 18px;
-    border: 2px solid #ccc;
-    border-radius: 10px;
-  }
-  button {
-    width: 100%;
-    padding: 18px;
-    font-size: 20px;
-    font-weight: bold;
-    border: none;
-    border-radius: 10px;
-    background: var(--primary);
-    color: white;
-    margin-top: 24px;
-    cursor: pointer;
-  }
-  button:active { background: var(--primary-dark); }
-  .error {
-    color: var(--danger);
-    font-size: 16px;
-    margin-top: 12px;
-    text-align: center;
-    min-height: 20px;
-  }
-  .topbar {
-    display:flex;
-    justify-content: space-between;
-    align-items:center;
-    background: var(--primary);
-    color: white;
-    padding: 16px 20px;
-  }
-  .topbar button {
-    width:auto;
-    margin:0;
-    padding: 10px 18px;
-    font-size:16px;
-    background: var(--primary-dark);
-  }
-  #mainContent { padding: 24px; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Dental Clinic Manager</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #ccfbf1;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Loading Screen */
+    .center-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 14px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Login Card */
+    .login-card {
+      background: var(--card);
+      width: 100%;
+      max-width: 430px;
+      padding: 32px 28px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    .brand-badge {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin: 0 auto 14px;
+    }
+
+    .login-card h1 {
+      text-align: center;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .login-subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Big Tablet-Friendly Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border: 2px solid var(--border);
+      min-height: 44px;
+      padding: 8px 16px;
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    /* Alert Boxes */
+    .alert {
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .alert-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .alert-warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid #fde68a;
+    }
+
+    .alert-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    .login-footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Main App Layout */
+    .topbar {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .topbar-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .staff-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .btn-logout {
+      background: #ffffff;
+      color: var(--primary);
+      min-height: 44px;
+      padding: 8px 16px;
+      font-size: 0.95rem;
+    }
+
+    .btn-logout:hover {
+      background: #f0fdfa;
+    }
+
+    /* Big Navigation Tabs */
+    .nav-bar {
+      background: var(--card);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .nav-wrap {
+      background: var(--card);
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .nav-btn {
+      min-height: 54px;
+      padding: 10px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Main Content Container */
+    .main-container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .status-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .status-box.ok {
+      background: var(--success-soft);
+      border-color: #bbf7d0;
+      color: var(--success);
+    }
+
+    .status-box.fail {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .quick-tile {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .quick-tile:hover {
+      border-color: var(--primary);
+    }
+
+    .quick-tile h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .quick-tile p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
 
-<!-- LOGIN SCREEN -->
-<div id="loginScreen" class="screen active">
-  <div class="card">
-    <h1>🦷 Clinic Login</h1>
-    <label for="loginEmail">Email</label>
-    <input type="email" id="loginEmail" placeholder="staff@example.com">
-    <label for="loginPassword">Password</label>
-    <input type="password" id="loginPassword" placeholder="Your password">
-    <button id="loginBtn">Log In</button>
-    <div class="error" id="loginError"></div>
-  </div>
-</div>
-
-<!-- MAIN APP SCREEN -->
-<div id="appScreen" class="screen">
-  <div style="width:100%;">
-    <div class="topbar">
-      <strong>🦷 Clinic App</strong>
-      <button id="logoutBtn">Log Out</button>
-    </div>
-    <div id="mainContent">
-      <h1>Welcome!</h1>
-      <p>You're logged in. Patient records, the calendar, reminders and reports will appear here as we build them in the next steps.</p>
+  <!-- 1. LOADING SCREEN (shown briefly while checking login status) -->
+  <div id="loading-screen" class="center-screen">
+    <div style="text-align: center;">
+      <div class="spinner"></div>
+      <p class="muted">Connecting to clinic system...</p>
     </div>
   </div>
-</div>
 
-<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+  <!-- 2. STAFF LOGIN SCREEN -->
+  <div id="login-screen" class="center-screen hidden">
+    <div class="login-card">
+      <div class="brand-badge">🦷</div>
+      <h1 id="login-clinic-name">SmileCare Dental Clinic</h1>
+      <p class="login-subtitle">Staff Login — Private Clinic Records</p>
 
-<script>
-// ======= PASTE YOUR FIREBASE CONFIG BELOW (from Step 1) =======
-const firebaseConfig = {
-  apiKey: "AIzaSyAe1CJ27uWu_K8oL4J_UMCywldWaslXFkc",
-  authDomain: "app01-dentist.firebaseapp.com",
-  projectId: "app01-dentist",
-  storageBucket: "app01-dentist.firebasestorage.app",
-  messagingSenderId: "796953318444",
-  appId: "1:796953318444:web:56a017c5b73889bd55ad89"
-};
-// ================================================================
+      <div id="config-warning" class="alert alert-warning hidden">
+        <strong>Setup needed:</strong> Please paste your Firebase Config inside <code>index.html</code> before signing in.
+      </div>
 
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
+      <div id="login-error" class="alert alert-error hidden"></div>
 
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
-  document.getElementById(id).classList.add('active');
-}
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">Staff Email</label>
+          <input type="email" id="login-email" required autocomplete="username" placeholder="staff@clinic.com" />
+        </div>
 
-// Automatically shows the right screen based on login status
-auth.onAuthStateChanged(function(user) {
-  if (user) {
-    showScreen('appScreen');
-  } else {
-    showScreen('loginScreen');
-  }
-});
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required autocomplete="current-password" placeholder="Enter password" />
+        </div>
 
-document.getElementById('loginBtn').addEventListener('click', function() {
-  const email = document.getElementById('loginEmail').value.trim();
-  const password = document.getElementById('loginPassword').value;
-  const errorBox = document.getElementById('loginError');
-  errorBox.textContent = '';
+        <button type="submit" id="login-btn" class="btn btn-primary">
+          Sign In
+        </button>
+      </form>
 
-  if (!email || !password) {
-    errorBox.textContent = 'Please enter both email and password.';
-    return;
-  }
+      <p class="login-footer">
+        Authorized staff only. Accounts are managed by the clinic administrator in Firebase.
+      </p>
+    </div>
+  </div>
 
-  auth.signInWithEmailAndPassword(email, password)
-    .catch(function(error) {
-      errorBox.textContent = 'Login failed: ' + error.message;
+  <!-- 3. MAIN CLINIC APP (only visible after staff login) -->
+  <div id="app-screen" class="hidden">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span>🦷</span>
+        <span id="header-clinic-name">SmileCare Dental Clinic</span>
+      </div>
+      <div class="topbar-user">
+        <span id="staff-email-display" class="staff-pill"></span>
+        <button id="logout-btn" class="btn btn-logout" type="button">Log Out</button>
+      </div>
+    </header>
+
+    <div class="nav-wrap">
+      <nav class="nav-bar" aria-label="Main Navigation">
+        <button class="nav-btn active" type="button" data-tab="dashboard">🏠 Dashboard</button>
+        <button class="nav-btn" type="button" data-tab="patients">👥 Patients</button>
+        <button class="nav-btn" type="button" data-tab="calendar">📅 Calendar</button>
+        <button class="nav-btn" type="button" data-tab="reminders">🔔 Reminders</button>
+        <button class="nav-btn" type="button" data-tab="reports">📊 Reports</button>
+      </nav>
+    </div>
+
+    <main class="main-container">
+      <!-- Dashboard Tab -->
+      <section id="tab-dashboard" class="tab-panel">
+        <div class="card">
+          <h2>Welcome to Your Clinic App</h2>
+          <p class="muted">You are securely signed in as staff. Patient records and appointments will only ever load when logged in.</p>
+
+          <div id="db-status-box" class="status-box">
+            <strong id="db-status-title">Checking secure database connection...</strong>
+            <p id="db-status-detail" style="margin-top: 4px; font-size: 0.92rem;"></p>
+          </div>
+
+          <div class="quick-grid">
+            <button class="quick-tile" type="button" data-jump="patients">
+              <h3>👥 Patient Records</h3>
+              <p>Add, search, and view patient profiles &amp; treatments (Step 3).</p>
+            </button>
+            <button class="quick-tile" type="button" data-jump="calendar">
+              <h3>📅 Appointments</h3>
+              <p>Day/week booking calendar with double-booking block (Step 4).</p>
+            </button>
+            <button class="quick-tile" type="button" data-jump="reminders">
+              <h3>🔔 Reminders</h3>
+              <p>One-tap Email &amp; WhatsApp reminders for tomorrow (Step 5).</p>
+            </button>
+            <button class="quick-tile" type="button" data-jump="reports">
+              <h3>📊 Clinic Reports</h3>
+              <p>Printable schedules, monthly totals &amp; CSV export (Step 6).</p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Placeholder Tabs (will be built in Steps 3-6) -->
+      <section id="tab-patients" class="tab-panel hidden">
+        <div class="card">
+          <h2>👥 Patient Records</h2>
+          <p class="muted">Ready to build in <strong>Step 3</strong>: add, search, edit patients, and record treatment history.</p>
+        </div>
+      </section>
+
+      <section id="tab-calendar" class="tab-panel hidden">
+        <div class="card">
+          <h2>📅 Appointments &amp; Calendar</h2>
+          <p class="muted">Ready to build in <strong>Step 4</strong>: day and week calendar view with automatic double-booking prevention.</p>
+        </div>
+      </section>
+
+      <section id="tab-reminders" class="tab-panel hidden">
+        <div class="card">
+          <h2>🔔 Tomorrow's Reminders</h2>
+          <p class="muted">Ready to build in <strong>Step 5</strong>: send EmailJS reminders and open pre-filled WhatsApp messages.</p>
+        </div>
+      </section>
+
+      <section id="tab-reports" class="tab-panel hidden">
+        <div class="card">
+          <h2>📊 Clinic Reports</h2>
+          <p class="muted">Ready to build in <strong>Step 6</strong>: daily list, patient directory, monthly counts, missed/cancelled summary, print/PDF and CSV export.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Firebase Modular SDK (Free Spark Plan) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      query,
+      limit
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // =====================================================
+    // CLINIC SETTINGS (You can change your clinic name here)
+    // =====================================================
+    const CLINIC_NAME = "SmileCare Dental Clinic";
+
+    // =====================================================
+    // === STEP 2: PASTE YOUR FIREBASE CONFIG BELOW ===
+    // Replace everything inside { ... } with your real values
+    // from Firebase -> Project settings -> Your apps
+    // =====================================================
+    const firebaseConfig = {
+      apiKey: "PASTE_YOUR_API_KEY_HERE",
+      authDomain: "PASTE_YOUR_AUTH_DOMAIN_HERE",
+      projectId: "PASTE_YOUR_PROJECT_ID_HERE",
+      storageBucket: "PASTE_YOUR_STORAGE_BUCKET_HERE",
+      messagingSenderId: "PASTE_YOUR_SENDER_ID_HERE",
+      appId: "PASTE_YOUR_APP_ID_HERE"
+    };
+
+    // Set clinic name in headings and browser tab
+    document.title = CLINIC_NAME;
+    document.getElementById("login-clinic-name").textContent = CLINIC_NAME;
+    document.getElementById("header-clinic-name").textContent = CLINIC_NAME;
+
+    // UI Elements
+    const loadingScreen = document.getElementById("loading-screen");
+    const loginScreen = document.getElementById("login-screen");
+    const appScreen = document.getElementById("app-screen");
+    const configWarning = document.getElementById("config-warning");
+    const loginForm = document.getElementById("login-form");
+    const loginEmail = document.getElementById("login-email");
+    const loginPassword = document.getElementById("login-password");
+    const loginBtn = document.getElementById("login-btn");
+    const loginError = document.getElementById("login-error");
+    const staffEmailDisplay = document.getElementById("staff-email-display");
+    const logoutBtn = document.getElementById("logout-btn");
+    const dbStatusBox = document.getElementById("db-status-box");
+    const dbStatusTitle = document.getElementById("db-status-title");
+    const dbStatusDetail = document.getElementById("db-status-detail");
+
+    // Check if Firebase config was pasted
+    const isConfigMissing =
+      !firebaseConfig.apiKey ||
+      firebaseConfig.apiKey.includes("PASTE_YOUR");
+
+    let auth = null;
+    let db = null;
+
+    if (isConfigMissing) {
+      loadingScreen.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+      configWarning.classList.remove("hidden");
+      loginBtn.disabled = true;
+    } else {
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+
+      // Watch login state automatically
+      onAuthStateChanged(auth, (user) => {
+        loadingScreen.classList.add("hidden");
+        if (user) {
+          loginScreen.classList.add("hidden");
+          appScreen.classList.remove("hidden");
+          staffEmailDisplay.textContent = user.email;
+          testDatabaseConnection();
+        } else {
+          appScreen.classList.add("hidden");
+          loginScreen.classList.remove("hidden");
+          loginPassword.value = "";
+        }
+      });
+    }
+
+    // Handle Staff Login
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!auth) return;
+
+      loginError.classList.add("hidden");
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Signing in...";
+
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          loginEmail.value.trim(),
+          loginPassword.value
+        );
+      } catch (err) {
+        let message = "Login failed (" + err.code + ").";
+        if (
+          err.code === "auth/invalid-credential" ||
+          err.code === "auth/wrong-password" ||
+          err.code === "auth/user-not-found"
+        ) {
+          message = "Wrong email or password. Please check the account you added in Firebase Authentication.";
+        } else if (err.code === "auth/unauthorized-domain") {
+          message = "This website address is not authorized yet. Add prathiknk.github.io in Firebase -> Authentication -> Settings -> Authorized domains.";
+        } else if (err.code === "auth/invalid-api-key") {
+          message = "Your Firebase apiKey looks incorrect. Double-check the config you pasted.";
+        } else if (err.code === "auth/too-many-requests") {
+          message = "Too many failed attempts. Please wait a couple of minutes and try again.";
+        }
+        loginError.textContent = message;
+        loginError.classList.remove("hidden");
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Sign In";
+      }
     });
-});
 
-document.getElementById('logoutBtn').addEventListener('click', function() {
-  auth.signOut();
-});
-</script>
+    // Handle Log Out
+    logoutBtn.addEventListener("click", async () => {
+      if (!auth) return;
+      await signOut(auth);
+    });
 
+    // Test Firestore Connection (verifies Security Rules allow logged-in staff)
+    async function testDatabaseConnection() {
+      dbStatusBox.className = "status-box";
+      dbStatusTitle.textContent = "Checking secure database connection...";
+      dbStatusDetail.textContent = "";
+
+      try {
+        const q = query(collection(db, "patients"), limit(1));
+        await getDocs(q);
+        dbStatusBox.className = "status-box ok";
+        dbStatusTitle.textContent = "✅ Secure Database Connected!";
+        dbStatusDetail.textContent =
+          "Firestore accepted your staff login and your Security Rules are working properly.";
+      } catch (err) {
+        dbStatusBox.className = "status-box fail";
+        dbStatusTitle.textContent = "❌ Database Connection Failed";
+        dbStatusDetail.textContent =
+          "Error: " + (err.code || err.message) +
+          ". Check that Firestore Database is created and your Step 1 Rules are published.";
+      }
+    }
+
+    // Tab Navigation
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    function showTab(tabName) {
+      navButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      tabPanels.forEach((panel) => {
+        panel.classList.toggle("hidden", panel.id !== "tab-" + tabName);
+      });
+    }
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => showTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("[data-jump]").forEach((tile) => {
+      tile.addEventListener("click", () => showTab(tile.dataset.jump));
+    });
+  </script>
 </body>
 </html>
