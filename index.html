@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f766e" />
   <title>Dental Clinic Manager</title>
+  <!-- EmailJS Free Browser SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
     :root {
       --primary: #0f766e;
@@ -23,6 +25,8 @@
       --warning-soft: #fef3c7;
       --info: #0369a1;
       --info-soft: #e0f2fe;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
       --radius: 14px;
     }
 
@@ -185,7 +189,7 @@
     }
 
     .btn:disabled {
-      opacity: 0.6;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
@@ -198,6 +202,24 @@
       background: var(--primary-hover);
     }
 
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #ffffff;
+    }
+
+    .btn-whatsapp:hover:not(:disabled) {
+      background: var(--whatsapp-hover);
+    }
+
+    .btn-info {
+      background: var(--info);
+      color: #ffffff;
+    }
+
+    .btn-info:hover:not(:disabled) {
+      background: #075985;
+    }
+
     .btn-full {
       width: 100%;
     }
@@ -208,7 +230,7 @@
       border: 2px solid var(--border);
     }
 
-    .btn-outline:hover {
+    .btn-outline:hover:not(:disabled) {
       background: #f8fafc;
       border-color: #94a3b8;
     }
@@ -219,7 +241,7 @@
       border: 2px solid #fecaca;
     }
 
-    .btn-danger:hover {
+    .btn-danger:hover:not(:disabled) {
       background: #fecaca;
     }
 
@@ -229,7 +251,7 @@
       border: 2px solid #bbf7d0;
     }
 
-    .btn-success:hover {
+    .btn-success:hover:not(:disabled) {
       background: #bbf7d0;
     }
 
@@ -239,7 +261,7 @@
       border: 2px solid #fde68a;
     }
 
-    .btn-warning:hover {
+    .btn-warning:hover:not(:disabled) {
       background: #fde68a;
     }
 
@@ -274,6 +296,12 @@
       background: var(--success-soft);
       color: var(--success);
       border: 1px solid #bbf7d0;
+    }
+
+    .alert-info {
+      background: var(--info-soft);
+      color: var(--info);
+      border: 1px solid #bae6fd;
     }
 
     .login-footer {
@@ -442,7 +470,7 @@
     /* Dashboard Stats & Quick Tiles */
     .stats-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 14px;
       margin-top: 18px;
     }
@@ -528,6 +556,16 @@
     .badge-note {
       background: var(--warning-soft);
       color: var(--warning);
+    }
+
+    .badge-sent {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .badge-pending {
+      background: #f1f5f9;
+      color: var(--muted);
     }
 
     .status-pill {
@@ -996,6 +1034,50 @@
       color: var(--primary);
     }
 
+    /* Reminders Section */
+    .reminder-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .reminder-card.all-sent {
+      border-color: #bbf7d0;
+      background: #f0fdf4;
+    }
+
+    .reminder-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .settings-panel {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .message-preview-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      margin-top: 10px;
+    }
+
     /* Modal Popup */
     .modal-backdrop {
       position: fixed;
@@ -1124,6 +1206,10 @@
               <div class="stat-value" id="stat-today-appts">0</div>
             </div>
             <div class="stat-card">
+              <div class="stat-label">Tomorrow's Reminders</div>
+              <div class="stat-value" id="stat-tomorrow-appts">0</div>
+            </div>
+            <div class="stat-card">
               <div class="stat-label">Total Patients</div>
               <div class="stat-value" id="stat-total-patients">0</div>
             </div>
@@ -1142,13 +1228,13 @@
               <h3>➕ Register New Patient</h3>
               <p>Add a walk-in or new patient record right away.</p>
             </button>
+            <button class="quick-tile" type="button" data-jump="reminders">
+              <h3>🔔 Send Tomorrow's Reminders</h3>
+              <p>One-tap WhatsApp &amp; EmailJS reminders for tomorrow's list.</p>
+            </button>
             <button class="quick-tile" type="button" data-jump="calendar">
               <h3>🗓️ Open Calendar</h3>
               <p>View today's schedule or switch to the full week view.</p>
-            </button>
-            <button class="quick-tile" type="button" data-jump="reminders">
-              <h3>🔔 Reminders</h3>
-              <p>One-tap Email &amp; WhatsApp reminders for tomorrow (Step 5).</p>
             </button>
           </div>
         </div>
@@ -1317,14 +1403,92 @@
         </div>
       </section>
 
-      <!-- PLACEHOLDER TABS (Steps 5-6) -->
+      <!-- REMINDERS TAB (STEP 5) -->
       <section id="tab-reminders" class="tab-panel hidden">
         <div class="card">
-          <h2>🔔 Tomorrow's Reminders</h2>
-          <p class="muted">Ready to build in <strong>Step 5</strong>: send EmailJS reminders and open pre-filled WhatsApp messages.</p>
+          <div class="section-header">
+            <div>
+              <h2>🔔 Appointment Reminders</h2>
+              <p class="muted">Send free EmailJS reminders and open pre-filled WhatsApp messages in one tap.</p>
+            </div>
+            <button id="toggle-reminder-settings-btn" class="btn btn-outline" type="button">
+              ⚙️ Clinic &amp; EmailJS Settings
+            </button>
+          </div>
+
+          <!-- Collapsible Clinic & EmailJS Settings Panel -->
+          <form id="reminder-settings-form" class="settings-panel hidden">
+            <h3>⚙️ Clinic &amp; EmailJS Settings</h3>
+            <p class="muted" style="margin-bottom: 14px; font-size: 0.92rem;">
+              Saved securely in your clinic's Firebase database so every staff device shares the same settings.
+            </p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="set-clinic-name">Clinic Name</label>
+                <input type="text" id="set-clinic-name" placeholder="SmileCare Dental Clinic" />
+              </div>
+              <div class="form-group">
+                <label for="set-clinic-phone">Clinic Phone (Shown in Reminders)</label>
+                <input type="tel" id="set-clinic-phone" placeholder="e.g., +91 98765 00000" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="set-country-code">Default WhatsApp Country Code</label>
+                <input type="text" id="set-country-code" placeholder="91" />
+                <span class="field-hint">Digits only (e.g., 91 for India, 1 for US). Used if a patient phone is 10 digits.</span>
+              </div>
+              <div class="form-group">
+                <label for="set-emailjs-service">EmailJS Service ID</label>
+                <input type="text" id="set-emailjs-service" placeholder="e.g., service_abc1234" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="set-emailjs-template">EmailJS Template ID</label>
+                <input type="text" id="set-emailjs-template" placeholder="e.g., template_xyz5678" />
+              </div>
+              <div class="form-group">
+                <label for="set-emailjs-public">EmailJS Public Key</label>
+                <input type="text" id="set-emailjs-public" placeholder="Found in EmailJS -> Account" />
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="submit" id="save-settings-btn" class="btn btn-primary">Save Settings</button>
+              <button type="button" id="close-settings-btn" class="btn btn-outline">Close</button>
+            </div>
+          </form>
+
+          <!-- EmailJS status notice -->
+          <div id="emailjs-setup-banner" class="alert alert-warning hidden">
+            <strong>Email reminders not configured yet:</strong> WhatsApp reminders work right now! To enable free Email reminders (200/month), tap <strong>⚙️ Clinic &amp; EmailJS Settings</strong> above and enter your EmailJS Service ID, Template ID, and Public Key.
+          </div>
+
+          <div id="bulk-email-feedback" class="alert alert-info hidden"></div>
+
+          <!-- Date Selector & Bulk Send Bar -->
+          <div class="cal-toolbar">
+            <div class="cal-nav-group">
+              <button id="rem-tomorrow-btn" class="btn btn-primary btn-sm" type="button">Tomorrow</button>
+              <button id="rem-today-btn" class="btn btn-outline btn-sm" type="button">Today</button>
+              <input type="date" id="rem-date-picker" style="width: auto; min-height: 38px; padding: 6px 10px;" aria-label="Reminder date" />
+            </div>
+
+            <button id="send-all-emails-btn" class="btn btn-info" type="button">
+              📧 Send All Pending Email Reminders
+            </button>
+          </div>
+
+          <div id="rem-date-heading" class="cal-date-heading"></div>
+          <div id="reminders-list-container" class="treatment-list"></div>
         </div>
       </section>
 
+      <!-- PLACEHOLDER TAB (Step 6) -->
       <section id="tab-reports" class="tab-panel hidden">
         <div class="card">
           <h2>📊 Clinic Reports</h2>
@@ -1478,6 +1642,7 @@
       collection,
       doc,
       addDoc,
+      setDoc,
       updateDoc,
       deleteDoc,
       getDocs,
@@ -1488,9 +1653,16 @@
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     // =====================================================
-    // CLINIC SETTINGS (You can change your clinic name here)
+    // DEFAULT CLINIC SETTINGS (Editable in-app under Reminders -> Settings)
     // =====================================================
-    const CLINIC_NAME = "SmileCare Dental Clinic";
+    const DEFAULT_SETTINGS = {
+      clinicName: "SmileCare Dental Clinic",
+      clinicPhone: "",
+      defaultCountryCode: "91",
+      emailjsServiceId: "",
+      emailjsTemplateId: "",
+      emailjsPublicKey: ""
+    };
 
     // =====================================================
     // FIREBASE CONFIG (Already configured for app01-dentist)
@@ -1504,21 +1676,19 @@
       appId: "1:796953318444:web:56a017c5b73889bd55ad89"
     };
 
-    // Set clinic name in headings and browser tab
-    document.title = CLINIC_NAME;
-    document.getElementById("login-clinic-name").textContent = CLINIC_NAME;
-    document.getElementById("header-clinic-name").textContent = CLINIC_NAME;
-
     // App State
     let auth = null;
     let db = null;
     let patients = [];
     let appointments = [];
+    let clinicSettings = { ...DEFAULT_SETTINGS };
     let selectedPatientId = null;
-    let calendarView = "day"; // "day" or "week"
+    let calendarView = "day";
     let calendarDate = todayISO();
+    let reminderDate = addDaysISO(todayISO(), 1); // Defaults to Tomorrow
     let unsubscribePatients = null;
     let unsubscribeAppointments = null;
+    let unsubscribeSettings = null;
     let toastTimer = null;
 
     // UI Elements
@@ -1540,6 +1710,7 @@
 
     // Dashboard Elements
     const statTodayAppts = document.getElementById("stat-today-appts");
+    const statTomorrowAppts = document.getElementById("stat-tomorrow-appts");
     const statTotalPatients = document.getElementById("stat-total-patients");
     const statTotalTreatments = document.getElementById("stat-total-treatments");
     const dashTodayDateLabel = document.getElementById("dash-today-date-label");
@@ -1588,6 +1759,17 @@
     const deleteApptBtn = document.getElementById("delete-appt-btn");
     const saveApptBtn = document.getElementById("save-appt-btn");
 
+    // Reminders Elements
+    const reminderSettingsForm = document.getElementById("reminder-settings-form");
+    const emailjsSetupBanner = document.getElementById("emailjs-setup-banner");
+    const bulkEmailFeedback = document.getElementById("bulk-email-feedback");
+    const remDatePicker = document.getElementById("rem-date-picker");
+    const remTomorrowBtn = document.getElementById("rem-tomorrow-btn");
+    const remTodayBtn = document.getElementById("rem-today-btn");
+    const remDateHeading = document.getElementById("rem-date-heading");
+    const remindersListContainer = document.getElementById("reminders-list-container");
+    const sendAllEmailsBtn = document.getElementById("send-all-emails-btn");
+
     // =====================================================
     // DATE, TIME & HELPER FUNCTIONS
     // =====================================================
@@ -1606,7 +1788,14 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toastEl.classList.add("hidden");
-      }, 2800);
+      }, 3000);
+    }
+
+    function applyClinicBranding() {
+      const name = (clinicSettings.clinicName || DEFAULT_SETTINGS.clinicName).trim();
+      document.title = name;
+      document.getElementById("login-clinic-name").textContent = name;
+      document.getElementById("header-clinic-name").textContent = name;
     }
 
     function dateToISO(dt) {
@@ -1634,7 +1823,7 @@
 
     function getMondayISO(iso) {
       const dt = isoToLocalDate(iso);
-      const day = dt.getDay(); // 0 = Sun, 1 = Mon, ...
+      const day = dt.getDay();
       const diff = day === 0 ? -6 : 1 - day;
       dt.setDate(dt.getDate() + diff);
       return dateToISO(dt);
@@ -1696,9 +1885,17 @@
       return `${h}:${String(m).padStart(2, "0")} ${ampm}`;
     }
 
-    function getPatientDisplayName(appt) {
+    function getPatientForAppt(appt) {
       const found = patients.find((p) => p.id === appt.patientId);
-      return found ? found.name : (appt.patientName || "Unknown Patient");
+      return {
+        name: found ? found.name : (appt.patientName || "Unknown Patient"),
+        phone: found ? (found.phone || "") : (appt.patientPhone || ""),
+        email: found ? (found.email || "") : (appt.patientEmail || "")
+      };
+    }
+
+    function getPatientDisplayName(appt) {
+      return getPatientForAppt(appt).name;
     }
 
     function findConflictingAppointment(list, date, startMin, endMin, ignoreId) {
@@ -1712,9 +1909,50 @@
       });
     }
 
+    function isEmailJSConfigured() {
+      return Boolean(
+        (clinicSettings.emailjsServiceId || "").trim() &&
+        (clinicSettings.emailjsTemplateId || "").trim() &&
+        (clinicSettings.emailjsPublicKey || "").trim()
+      );
+    }
+
+    function cleanWhatsAppNumber(rawPhone) {
+      let digits = String(rawPhone || "").replace(/\D/g, "");
+      if (!digits) return "";
+      // Strip leading 0 (common in local numbers like 09876543210)
+      digits = digits.replace(/^0+/, "");
+      const cc = String(clinicSettings.defaultCountryCode || "").replace(/\D/g, "");
+      // If 10-digit local number and country code is configured, prepend country code
+      if (digits.length === 10 && cc) {
+        digits = cc + digits;
+      }
+      return digits;
+    }
+
+    function buildWhatsAppMessage(appt, patientInfo) {
+      const clinicName = clinicSettings.clinicName || DEFAULT_SETTINGS.clinicName;
+      const clinicPhone = (clinicSettings.clinicPhone || "").trim();
+      let msg =
+        `Hello ${patientInfo.name},\n\n` +
+        `This is a friendly reminder of your dental appointment at ${clinicName}.\n` +
+        `Date: ${formatLongDate(appt.date)}\n` +
+        `Time: ${formatTime12(appt.startTime)}\n` +
+        `Reason: ${appt.reason || "Dental Visit"}\n\n`;
+      if (clinicPhone) {
+        msg += `If you need to reschedule, please call us at ${clinicPhone}.\n\n`;
+      } else {
+        msg += `Please reply to this message if you need to reschedule.\n\n`;
+      }
+      msg += `See you soon!\n${clinicName}`;
+      return msg;
+    }
+
     // =====================================================
     // FIREBASE INITIALIZATION & AUTH
     // =====================================================
+    applyClinicBranding();
+
     const isConfigMissing =
       !firebaseConfig.apiKey ||
       firebaseConfig.apiKey.includes("PASTE_YOUR");
@@ -1736,6 +1974,7 @@
           appScreen.classList.remove("hidden");
           staffEmailDisplay.textContent = user.email;
           calDatePicker.value = calendarDate;
+          remDatePicker.value = reminderDate;
           startLiveSync();
         } else {
           stopAllSyncAndClearData();
@@ -1749,10 +1988,28 @@
     function startLiveSync() {
       if (unsubscribePatients) unsubscribePatients();
       if (unsubscribeAppointments) unsubscribeAppointments();
+      if (unsubscribeSettings) unsubscribeSettings();
 
       dbStatusBox.className = "status-box";
       dbStatusTitle.textContent = "Connecting to secure database...";
       dbStatusDetail.textContent = "";
+
+      unsubscribeSettings = onSnapshot(
+        doc(db, "settings", "clinic"),
+        (snap) => {
+          if (snap.exists()) {
+            clinicSettings = { ...DEFAULT_SETTINGS, ...snap.data() };
+          } else {
+            clinicSettings = { ...DEFAULT_SETTINGS };
+          }
+          applyClinicBranding();
+          populateSettingsForm();
+          renderReminders();
+        },
+        () => {
+          // Non-fatal; fallback to defaults
+        }
+      );
 
       unsubscribePatients = onSnapshot(
         collection(db, "patients"),
@@ -1768,7 +2025,7 @@
           dbStatusBox.className = "status-box ok";
           dbStatusTitle.textContent = "✅ Secure Database Connected (Live Sync Active)";
           dbStatusDetail.textContent =
-            "Patients and appointments sync automatically across logged-in clinic devices.";
+            "Patients, appointments, and clinic settings sync automatically across staff devices.";
 
           refreshAllViews();
         },
@@ -1811,6 +2068,7 @@
         renderPatientDetail(selectedPatientId);
       }
       renderCalendar();
+      renderReminders();
     }
 
     function stopAllSyncAndClearData() {
@@ -1822,15 +2080,22 @@
         unsubscribeAppointments();
         unsubscribeAppointments = null;
       }
+      if (unsubscribeSettings) {
+        unsubscribeSettings();
+        unsubscribeSettings = null;
+      }
       patients = [];
       appointments = [];
+      clinicSettings = { ...DEFAULT_SETTINGS };
       selectedPatientId = null;
       patientsListContainer.innerHTML = "";
       treatmentListContainer.innerHTML = "";
       detailAppointmentsContainer.innerHTML = "";
       calendarContent.innerHTML = "";
       dashTodayList.innerHTML = "";
+      remindersListContainer.innerHTML = "";
       statTodayAppts.textContent = "0";
+      statTomorrowAppts.textContent = "0";
       statTotalPatients.textContent = "0";
       statTotalTreatments.textContent = "0";
       closePatientModal();
@@ -1899,6 +2164,9 @@
       if (tabName === "calendar") {
         renderCalendar();
       }
+      if (tabName === "reminders") {
+        renderReminders();
+      }
     }
 
     navButtons.forEach((btn) => {
@@ -1924,12 +2192,17 @@
     // =====================================================
     function updateDashboard() {
       const today = todayISO();
+      const tomorrow = addDaysISO(today, 1);
       dashTodayDateLabel.textContent = formatLongDate(today);
 
       const todayAppts = appointments.filter((a) => a.date === today);
       const activeTodayCount = todayAppts.filter((a) => a.status !== "cancelled").length;
+      const tomorrowScheduledCount = appointments.filter(
+        (a) => a.date === tomorrow && (a.status || "scheduled") === "scheduled"
+      ).length;
 
       statTodayAppts.textContent = String(activeTodayCount);
+      statTomorrowAppts.textContent = String(tomorrowScheduledCount);
       statTotalPatients.textContent = String(patients.length);
 
       const totalTreatments = patients.reduce(
@@ -2099,7 +2372,6 @@
         detailNotesWrap.classList.add("hidden");
       }
 
-      // Patient's Appointments (newest first)
       const ptAppts = appointments
         .filter((a) => a.patientId === patient.id)
         .sort((a, b) => (b.date + b.startTime).localeCompare(a.date + a.startTime));
@@ -2133,7 +2405,6 @@
           .join("");
       }
 
-      // Treatments (newest first)
       const list = Array.isArray(patient.treatments) ? [...patient.treatments] : [];
       list.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
@@ -2444,12 +2715,11 @@
       calRangeLabel.textContent = formatLongDate(calendarDate) + (isToday ? " (Today)" : "");
 
       const dayAppts = appointments.filter((a) => a.date === calendarDate);
-      const START_MIN = 8 * 60 + 30;  // 8:30 AM
-      const END_MIN = 20 * 60;        // 8:00 PM
+      const START_MIN = 8 * 60 + 30;
+      const END_MIN = 20 * 60;
 
       let html = "";
 
-      // Show any appointments booked outside standard 8:30 AM – 8:00 PM hours
       const outsideAppts = dayAppts.filter((a) => {
         const m = timeToMinutes(a.startTime);
         return m < START_MIN || m >= END_MIN;
@@ -2468,13 +2738,11 @@
         const slotHHMM = minutesToHHMM(slotMin);
         const slotEndMin = slotMin + 30;
 
-        // Appointments starting inside this 30-min bucket
         const startingHere = dayAppts.filter((a) => {
           const m = timeToMinutes(a.startTime);
           return m >= slotMin && m < slotEndMin;
         });
 
-        // Active (non-cancelled) appointment covering this slot from an earlier time
         const carriedOver = dayAppts.find((a) => {
           if (a.status === "cancelled") return false;
           const aStart = timeToMinutes(a.startTime);
@@ -2566,7 +2834,6 @@
       calendarContent.innerHTML = html;
     }
 
-    // Calendar Click Actions (Delegated)
     calendarContent.addEventListener("click", async (e) => {
       const bookBtn = e.target.closest("[data-book-slot]");
       if (bookBtn) {
@@ -2586,9 +2853,7 @@
 
       const statusBtn = e.target.closest("[data-quick-status]");
       if (statusBtn) {
-        const id = statusBtn.dataset.apptId;
-        const newStatus = statusBtn.dataset.quickStatus;
-        await updateAppointmentStatus(id, newStatus);
+        await updateAppointmentStatus(statusBtn.dataset.apptId, statusBtn.dataset.quickStatus);
         return;
       }
 
@@ -2792,7 +3057,8 @@
           await updateDoc(doc(db, "appointments", id), payload);
           showToast("Appointment updated");
         } else {
-          payload.reminderSent = false;
+          payload.emailReminderSent = false;
+          payload.whatsappReminderSent = false;
           payload.createdAt = serverTimestamp();
           await addDoc(collection(db, "appointments"), payload);
           showToast("Appointment booked");
@@ -2822,6 +3088,318 @@
       } catch (err) {
         alert("Could not delete appointment: " + (err.message || err.code));
       }
+    });
+
+    // =====================================================
+    // REMINDERS TAB (EMAILJS + WHATSAPP wa.me + SETTINGS)
+    // =====================================================
+    function populateSettingsForm() {
+      document.getElementById("set-clinic-name").value = clinicSettings.clinicName || "";
+      document.getElementById("set-clinic-phone").value = clinicSettings.clinicPhone || "";
+      document.getElementById("set-country-code").value = clinicSettings.defaultCountryCode || "91";
+      document.getElementById("set-emailjs-service").value = clinicSettings.emailjsServiceId || "";
+      document.getElementById("set-emailjs-template").value = clinicSettings.emailjsTemplateId || "";
+      document.getElementById("set-emailjs-public").value = clinicSettings.emailjsPublicKey || "";
+    }
+
+    document.getElementById("toggle-reminder-settings-btn").addEventListener("click", () => {
+      reminderSettingsForm.classList.toggle("hidden");
+      if (!reminderSettingsForm.classList.contains("hidden")) {
+        populateSettingsForm();
+      }
+    });
+
+    document.getElementById("close-settings-btn").addEventListener("click", () => {
+      reminderSettingsForm.classList.add("hidden");
+    });
+
+    reminderSettingsForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!db) return;
+
+      const btn = document.getElementById("save-settings-btn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      const updated = {
+        clinicName: document.getElementById("set-clinic-name").value.trim() || DEFAULT_SETTINGS.clinicName,
+        clinicPhone: document.getElementById("set-clinic-phone").value.trim(),
+        defaultCountryCode: document.getElementById("set-country-code").value.replace(/\D/g, "") || "91",
+        emailjsServiceId: document.getElementById("set-emailjs-service").value.trim(),
+        emailjsTemplateId: document.getElementById("set-emailjs-template").value.trim(),
+        emailjsPublicKey: document.getElementById("set-emailjs-public").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+
+      try {
+        await setDoc(doc(db, "settings", "clinic"), updated, { merge: true });
+        clinicSettings = { ...clinicSettings, ...updated };
+        applyClinicBranding();
+        renderReminders();
+        reminderSettingsForm.classList.add("hidden");
+        showToast("Clinic & EmailJS settings saved");
+      } catch (err) {
+        alert("Could not save settings: " + (err.message || err.code));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Settings";
+      }
+    });
+
+    function updateReminderDateButtons() {
+      const today = todayISO();
+      const tomorrow = addDaysISO(today, 1);
+      remTomorrowBtn.className = reminderDate === tomorrow ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+      remTodayBtn.className = reminderDate === today ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+      remDatePicker.value = reminderDate;
+    }
+
+    remTomorrowBtn.addEventListener("click", () => {
+      reminderDate = addDaysISO(todayISO(), 1);
+      bulkEmailFeedback.classList.add("hidden");
+      renderReminders();
+    });
+
+    remTodayBtn.addEventListener("click", () => {
+      reminderDate = todayISO();
+      bulkEmailFeedback.classList.add("hidden");
+      renderReminders();
+    });
+
+    remDatePicker.addEventListener("change", () => {
+      if (remDatePicker.value) {
+        reminderDate = remDatePicker.value;
+        bulkEmailFeedback.classList.add("hidden");
+        renderReminders();
+      }
+    });
+
+    function getReminderAppointmentsForDate(isoDate) {
+      return appointments.filter(
+        (a) => a.date === isoDate && (a.status || "scheduled") === "scheduled"
+      );
+    }
+
+    function renderReminders() {
+      updateReminderDateButtons();
+
+      const emailReady = isEmailJSConfigured();
+      emailjsSetupBanner.classList.toggle("hidden", emailReady);
+
+      const today = todayISO();
+      const tomorrow = addDaysISO(today, 1);
+      let tag = "";
+      if (reminderDate === tomorrow) tag = " (Tomorrow)";
+      else if (reminderDate === today) tag = " (Today)";
+
+      const list = getReminderAppointmentsForDate(reminderDate);
+      remDateHeading.textContent =
+        `${formatLongDate(reminderDate)}${tag} — ${list.length} scheduled appointment${list.length === 1 ? "" : "s"}`;
+
+      const pendingEmailCount = list.filter((a) => {
+        const pt = getPatientForAppt(a);
+        return Boolean(pt.email) && !a.emailReminderSent;
+      }).length;
+
+      sendAllEmailsBtn.disabled = !emailReady || pendingEmailCount === 0;
+      sendAllEmailsBtn.textContent = pendingEmailCount > 0
+        ? `📧 Send All Pending Emails (${pendingEmailCount})`
+        : "📧 All Pending Emails Sent";
+
+      if (list.length === 0) {
+        remindersListContainer.innerHTML = `
+          <div class="empty-state">
+            <p style="font-size: 1.05rem; font-weight: 600; margin-bottom: 6px;">No scheduled appointments on ${escapeHtml(formatDisplayDate(reminderDate))}</p>
+            <p>Only appointments with status <strong>Scheduled</strong> appear here (Completed, Missed, and Cancelled visits are skipped).</p>
+          </div>
+        `;
+        return;
+      }
+
+      remindersListContainer.innerHTML = list
+        .map((a) => {
+          const pt = getPatientForAppt(a);
+          const cleanPhone = cleanWhatsAppNumber(pt.phone);
+          const hasEmail = Boolean((pt.email || "").trim());
+          const emailSent = Boolean(a.emailReminderSent);
+          const waSent = Boolean(a.whatsappReminderSent);
+          const allDone = (emailSent || !hasEmail) && (waSent || !cleanPhone);
+
+          return `
+            <div class="reminder-card ${allDone ? "all-sent" : ""}">
+              <div style="flex: 1; min-width: 230px;">
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:4px;">
+                  <strong>🕒 ${escapeHtml(formatTime12(a.startTime))}</strong>
+                  ${waSent ? `<span class="badge badge-sent">✓ WhatsApp Opened</span>` : `<span class="badge badge-pending">WhatsApp Pending</span>`}
+                  ${emailSent ? `<span class="badge badge-sent">✓ Email Sent</span>` : hasEmail ? `<span class="badge badge-pending">Email Pending</span>` : `<span class="badge badge-note">No Email on File</span>`}
+                </div>
+                <div class="appt-title">${escapeHtml(pt.name)}</div>
+                <div class="appt-sub">
+                  ${escapeHtml(a.reason || "Dental Visit")}
+                  • 📞 ${escapeHtml(pt.phone || "No phone")}
+                  ${hasEmail ? ` • ✉️ ${escapeHtml(pt.email)}` : ""}
+                </div>
+              </div>
+
+              <div class="reminder-actions">
+                <button
+                  type="button"
+                  class="btn btn-whatsapp btn-sm"
+                  data-send-wa="${escapeHtml(a.id)}"
+                  ${cleanPhone ? "" : "disabled title=\"No phone number on file\""}
+                >
+                  💬 ${waSent ? "WhatsApp Again" : "WhatsApp"}
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-info btn-sm"
+                  data-send-email="${escapeHtml(a.id)}"
+                  ${hasEmail && emailReady ? "" : "disabled"}
+                >
+                  ✉️ ${emailSent ? "Resend Email" : "Send Email"}
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    async function sendEmailReminderForAppt(appt) {
+      if (!window.emailjs) {
+        throw new Error("EmailJS library did not load. Check your internet connection and refresh.");
+      }
+      if (!isEmailJSConfigured()) {
+        throw new Error("Please enter your EmailJS Service ID, Template ID, and Public Key in Settings first.");
+      }
+
+      const pt = getPatientForAppt(appt);
+      if (!pt.email) {
+        throw new Error(`No email address saved for ${pt.name}.`);
+      }
+
+      const templateParams = {
+        to_email: pt.email,
+        patient_name: pt.name,
+        clinic_name: clinicSettings.clinicName || DEFAULT_SETTINGS.clinicName,
+        clinic_phone: clinicSettings.clinicPhone || "our clinic front desk",
+        appointment_date: formatLongDate(appt.date),
+        appointment_time: formatTime12(appt.startTime),
+        appointment_reason: appt.reason || "Dental Appointment"
+      };
+
+      await window.emailjs.send(
+        clinicSettings.emailjsServiceId.trim(),
+        clinicSettings.emailjsTemplateId.trim(),
+        templateParams,
+        { publicKey: clinicSettings.emailjsPublicKey.trim() }
+      );
+
+      await updateDoc(doc(db, "appointments", appt.id), {
+        emailReminderSent: true,
+        emailReminderSentAt: serverTimestamp()
+      });
+    }
+
+    remindersListContainer.addEventListener("click", async (e) => {
+      // 1. WhatsApp click-to-chat button
+      const waBtn = e.target.closest("[data-send-wa]");
+      if (waBtn) {
+        const appt = appointments.find((a) => a.id === waBtn.dataset.sendWa);
+        if (!appt) return;
+        const pt = getPatientForAppt(appt);
+        const cleanPhone = cleanWhatsAppNumber(pt.phone);
+        if (!cleanPhone) {
+          alert("This patient does not have a valid phone number saved.");
+          return;
+        }
+        const message = buildWhatsAppMessage(appt, pt);
+        const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+        window.open(waUrl, "_blank", "noopener");
+
+        try {
+          await updateDoc(doc(db, "appointments", appt.id), {
+            whatsappReminderSent: true,
+            whatsappReminderSentAt: serverTimestamp()
+          });
+          showToast("Opened WhatsApp reminder for " + pt.name);
+        } catch (err) {
+          console.error(err);
+        }
+        return;
+      }
+
+      // 2. Single EmailJS send button
+      const emailBtn = e.target.closest("[data-send-email]");
+      if (emailBtn) {
+        const appt = appointments.find((a) => a.id === emailBtn.dataset.sendEmail);
+        if (!appt) return;
+
+        const origText = emailBtn.textContent;
+        emailBtn.disabled = true;
+        emailBtn.textContent = "Sending...";
+
+        try {
+          await sendEmailReminderForAppt(appt);
+          showToast("Email reminder sent to " + getPatientDisplayName(appt));
+        } catch (err) {
+          const errText = err?.text || err?.message || "Unknown EmailJS error";
+          alert("Could not send email reminder:\n\n" + errText);
+        } finally {
+          emailBtn.disabled = false;
+          emailBtn.textContent = origText;
+        }
+      }
+    });
+
+    // Bulk Send All Pending Emails for Selected Date
+    sendAllEmailsBtn.addEventListener("click", async () => {
+      if (!isEmailJSConfigured()) {
+        reminderSettingsForm.classList.remove("hidden");
+        return;
+      }
+
+      const pending = getReminderAppointmentsForDate(reminderDate).filter((a) => {
+        const pt = getPatientForAppt(a);
+        return Boolean(pt.email) && !a.emailReminderSent;
+      });
+
+      if (pending.length === 0) return;
+
+      const ok = confirm(
+        `Send email reminders to ${pending.length} patient${pending.length === 1 ? "" : "s"} for ${formatDisplayDate(reminderDate)}?`
+      );
+      if (!ok) return;
+
+      sendAllEmailsBtn.disabled = true;
+      bulkEmailFeedback.className = "alert alert-info";
+      bulkEmailFeedback.classList.remove("hidden");
+
+      let sentCount = 0;
+      let failedList = [];
+
+      for (let i = 0; i < pending.length; i++) {
+        const appt = pending[i];
+        const ptName = getPatientDisplayName(appt);
+        bulkEmailFeedback.textContent = `Sending email ${i + 1} of ${pending.length} (${ptName})...`;
+        try {
+          await sendEmailReminderForAppt(appt);
+          sentCount++;
+        } catch (err) {
+          failedList.push(`${ptName}: ${err?.text || err?.message || "Failed"}`);
+        }
+      }
+
+      if (failedList.length === 0) {
+        bulkEmailFeedback.className = "alert alert-success";
+        bulkEmailFeedback.textContent = `✅ Successfully sent ${sentCount} email reminder${sentCount === 1 ? "" : "s"}!`;
+      } else {
+        bulkEmailFeedback.className = "alert alert-error";
+        bulkEmailFeedback.textContent =
+          `Sent ${sentCount}, failed ${failedList.length}. Details: ` + failedList.join(" | ");
+      }
+
+      renderReminders();
     });
   </script>
 </body>
