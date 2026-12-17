@@ -16,12 +16,13 @@
       --muted: #64748b;
       --border: #cbd5e1;
       --danger: #dc2626;
-      --danger-hover: #b91c1c;
       --danger-soft: #fee2e2;
       --success: #15803d;
       --success-soft: #dcfce7;
       --warning: #b45309;
       --warning-soft: #fef3c7;
+      --info: #0369a1;
+      --info-soft: #e0f2fe;
       --radius: 14px;
     }
 
@@ -111,7 +112,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 14px;
     }
 
@@ -134,6 +135,7 @@
     input[type="text"],
     input[type="tel"],
     input[type="date"],
+    input[type="time"],
     input[type="number"],
     input[type="search"],
     textarea,
@@ -150,7 +152,7 @@
     }
 
     textarea {
-      min-height: 92px;
+      min-height: 88px;
       resize: vertical;
     }
 
@@ -221,10 +223,30 @@
       background: #fecaca;
     }
 
+    .btn-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 2px solid #bbf7d0;
+    }
+
+    .btn-success:hover {
+      background: #bbf7d0;
+    }
+
+    .btn-warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 2px solid #fde68a;
+    }
+
+    .btn-warning:hover {
+      background: #fde68a;
+    }
+
     .btn-sm {
-      min-height: 40px;
+      min-height: 38px;
       padding: 6px 12px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       border-radius: 9px;
     }
 
@@ -335,7 +357,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
       gap: 10px;
-      max-width: 1100px;
+      max-width: 1180px;
       margin: 0 auto;
     }
 
@@ -369,7 +391,7 @@
 
     /* Main Content Container */
     .main-container {
-      max-width: 1100px;
+      max-width: 1180px;
       margin: 24px auto;
       padding: 0 16px 60px;
     }
@@ -420,7 +442,7 @@
     /* Dashboard Stats & Quick Tiles */
     .stats-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 14px;
       margin-top: 18px;
     }
@@ -491,6 +513,38 @@
       margin-bottom: 18px;
     }
 
+    /* Badges & Status Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-note {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    .status-scheduled { background: var(--info-soft); color: var(--info); }
+    .status-completed { background: var(--success-soft); color: var(--success); }
+    .status-missed { background: var(--warning-soft); color: var(--warning); }
+    .status-cancelled { background: var(--danger-soft); color: var(--danger); }
+
     /* Patient Cards List */
     .patient-list {
       display: grid;
@@ -530,25 +584,9 @@
       color: var(--muted);
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .badge-note {
-      background: var(--warning-soft);
-      color: var(--warning);
-    }
-
     .empty-state {
       text-align: center;
-      padding: 40px 20px;
+      padding: 36px 20px;
       color: var(--muted);
       border: 2px dashed #cbd5e1;
       border-radius: 12px;
@@ -660,6 +698,304 @@
       font-size: 1.05rem;
     }
 
+    /* Calendar Controls & Views */
+    .cal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .cal-nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .view-toggle button {
+      min-height: 42px;
+      padding: 6px 16px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .view-toggle button.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .cal-date-heading {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    /* Day View Slots */
+    .day-schedule {
+      display: grid;
+      gap: 8px;
+    }
+
+    .slot-row {
+      display: grid;
+      grid-template-columns: 98px 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 600px) {
+      .slot-row {
+        grid-template-columns: 76px 1fr;
+        gap: 8px;
+      }
+    }
+
+    .slot-time-col {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--muted);
+      padding-top: 12px;
+      text-align: right;
+    }
+
+    .slot-body {
+      display: grid;
+      gap: 8px;
+    }
+
+    .slot-open-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .slot-open-btn:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+      color: var(--primary);
+    }
+
+    .slot-continued {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .appt-card {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-left: 6px solid var(--info);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .appt-card.status-card-completed {
+      border-color: #bbf7d0;
+      border-left-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .appt-card.status-card-missed {
+      border-color: #fde68a;
+      border-left-color: var(--warning);
+      background: #fffbeb;
+    }
+
+    .appt-card.status-card-cancelled {
+      border-color: #fecaca;
+      border-left-color: var(--danger);
+      background: #fef2f2;
+      opacity: 0.85;
+    }
+
+    .appt-card.status-card-cancelled .appt-title {
+      text-decoration: line-through;
+    }
+
+    .appt-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .appt-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .appt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Week View Grid */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(145px, 1fr));
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .week-col {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 280px;
+    }
+
+    .week-col.is-today {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .week-col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      cursor: pointer;
+    }
+
+    .week-day-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .week-day-num {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .week-col.is-today .week-day-num {
+      color: var(--primary);
+    }
+
+    .week-appt-chip {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid var(--info);
+      background: #ffffff;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.08s ease;
+    }
+
+    .week-appt-chip:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .week-appt-chip.chip-completed {
+      border-color: #bbf7d0;
+      border-left-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .week-appt-chip.chip-missed {
+      border-color: #fde68a;
+      border-left-color: var(--warning);
+      background: #fffbeb;
+    }
+
+    .week-appt-chip.chip-cancelled {
+      border-color: #fecaca;
+      border-left-color: var(--danger);
+      background: #fef2f2;
+      opacity: 0.78;
+      text-decoration: line-through;
+    }
+
+    .week-chip-time {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .week-chip-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .week-chip-reason {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .week-add-btn {
+      margin-top: auto;
+      width: 100%;
+      min-height: 36px;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .week-add-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
     /* Modal Popup */
     .modal-backdrop {
       position: fixed;
@@ -694,7 +1030,8 @@
 
     .modal-footer {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
       gap: 10px;
       margin-top: 20px;
       flex-wrap: wrap;
@@ -719,7 +1056,7 @@
       <p class="login-subtitle">Staff Login — Private Clinic Records</p>
 
       <div id="config-warning" class="alert alert-warning hidden">
-        <strong>Setup needed:</strong> Please paste your Firebase Config inside <code>index.html</code> before signing in.
+        <strong>Setup needed:</strong> Please check your Firebase Config inside <code>index.html</code> before signing in.
       </div>
 
       <div id="login-error" class="alert alert-error hidden"></div>
@@ -783,6 +1120,10 @@
 
           <div class="stats-row">
             <div class="stat-card">
+              <div class="stat-label">Today's Appointments</div>
+              <div class="stat-value" id="stat-today-appts">0</div>
+            </div>
+            <div class="stat-card">
               <div class="stat-label">Total Patients</div>
               <div class="stat-value" id="stat-total-patients">0</div>
             </div>
@@ -793,23 +1134,34 @@
           </div>
 
           <div class="quick-grid">
+            <button class="quick-tile" type="button" id="dash-book-appt-btn">
+              <h3>📅 Book Appointment</h3>
+              <p>Schedule a visit with automatic double-booking check.</p>
+            </button>
             <button class="quick-tile" type="button" id="dash-add-patient-btn">
               <h3>➕ Register New Patient</h3>
-              <p>Open the form right away to add a walk-in or new patient.</p>
-            </button>
-            <button class="quick-tile" type="button" data-jump="patients">
-              <h3>👥 Browse Patients</h3>
-              <p>Search patient files, medical notes, and treatment history.</p>
+              <p>Add a walk-in or new patient record right away.</p>
             </button>
             <button class="quick-tile" type="button" data-jump="calendar">
-              <h3>📅 Appointments</h3>
-              <p>Day/week booking calendar with double-booking block (Step 4).</p>
+              <h3>🗓️ Open Calendar</h3>
+              <p>View today's schedule or switch to the full week view.</p>
             </button>
             <button class="quick-tile" type="button" data-jump="reminders">
               <h3>🔔 Reminders</h3>
               <p>One-tap Email &amp; WhatsApp reminders for tomorrow (Step 5).</p>
             </button>
           </div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h3>📅 Today's Schedule</h3>
+              <p class="muted" id="dash-today-date-label"></p>
+            </div>
+            <button class="btn btn-outline btn-sm" type="button" data-jump="calendar">Open Full Calendar →</button>
+          </div>
+          <div id="dash-today-list" class="treatment-list"></div>
         </div>
       </section>
 
@@ -847,6 +1199,7 @@
                 ← Back to Patients
               </button>
               <div class="detail-actions">
+                <button id="detail-book-appt-btn" class="btn btn-primary" type="button">📅 Book Appointment</button>
                 <button id="edit-patient-btn" class="btn btn-outline" type="button">✏️ Edit Profile</button>
                 <button id="delete-patient-btn" class="btn btn-danger" type="button">🗑️ Delete</button>
               </div>
@@ -873,6 +1226,12 @@
               <strong>⚠️ Medical Notes / Allergies</strong>
               <p id="detail-notes" style="white-space: pre-wrap;"></p>
             </div>
+          </div>
+
+          <!-- Patient Appointments Card -->
+          <div class="card">
+            <h3>📅 Patient Appointments</h3>
+            <div id="detail-appointments-container" class="treatment-list"></div>
           </div>
 
           <!-- Treatment History Card -->
@@ -926,14 +1285,39 @@
         </div>
       </section>
 
-      <!-- PLACEHOLDER TABS (Steps 4-6) -->
+      <!-- CALENDAR TAB -->
       <section id="tab-calendar" class="tab-panel hidden">
         <div class="card">
-          <h2>📅 Appointments &amp; Calendar</h2>
-          <p class="muted">Ready to build in <strong>Step 4</strong>: day and week calendar view with automatic double-booking prevention.</p>
+          <div class="section-header">
+            <div>
+              <h2>📅 Appointments &amp; Calendar</h2>
+              <p class="muted">Tap any open time slot to book. Double-booking is blocked automatically.</p>
+            </div>
+            <button id="open-book-appt-btn" class="btn btn-primary" type="button">
+              ➕ Book Appointment
+            </button>
+          </div>
+
+          <div class="cal-toolbar">
+            <div class="view-toggle" role="group" aria-label="Calendar view mode">
+              <button id="cal-view-day" class="active" type="button">Day View</button>
+              <button id="cal-view-week" type="button">Week View</button>
+            </div>
+
+            <div class="cal-nav-group">
+              <button id="cal-prev-btn" class="btn btn-outline btn-sm" type="button">← Prev</button>
+              <button id="cal-today-btn" class="btn btn-outline btn-sm" type="button">Today</button>
+              <button id="cal-next-btn" class="btn btn-outline btn-sm" type="button">Next →</button>
+              <input type="date" id="cal-date-picker" style="width: auto; min-height: 38px; padding: 6px 10px;" aria-label="Pick calendar date" />
+            </div>
+          </div>
+
+          <div id="cal-range-label" class="cal-date-heading"></div>
+          <div id="calendar-content"></div>
         </div>
       </section>
 
+      <!-- PLACEHOLDER TABS (Steps 5-6) -->
       <section id="tab-reminders" class="tab-panel hidden">
         <div class="card">
           <h2>🔔 Tomorrow's Reminders</h2>
@@ -972,7 +1356,7 @@
           <div class="form-group">
             <label for="pt-phone">Phone Number *</label>
             <input type="tel" id="pt-phone" required placeholder="e.g., +91 98765 43210" />
-            <span class="field-hint">Include country code (like +91) so WhatsApp reminders work smoothly.</span>
+            <span class="field-hint">Include country code (like +91) for WhatsApp reminders.</span>
           </div>
           <div class="form-group">
             <label for="pt-dob">Date of Birth</label>
@@ -990,9 +1374,88 @@
           <textarea id="pt-notes" placeholder="e.g., Allergic to Penicillin, diabetic, prefers morning slots..."></textarea>
         </div>
 
-        <div class="modal-footer">
+        <div class="modal-footer" style="justify-content: flex-end;">
           <button type="button" id="cancel-patient-modal-btn" class="btn btn-outline">Cancel</button>
           <button type="submit" id="save-patient-btn" class="btn btn-primary">Save Patient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BOOK / EDIT APPOINTMENT MODAL -->
+  <div id="appt-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="appt-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="appt-modal-title">Book Appointment</h2>
+        <button id="close-appt-modal-btn" class="btn btn-outline btn-sm" type="button">✕ Close</button>
+      </div>
+
+      <div id="appt-form-error" class="alert alert-error hidden"></div>
+      <div id="appt-conflict-live" class="alert alert-error hidden"></div>
+
+      <form id="appt-form">
+        <input type="hidden" id="appt-id" />
+
+        <div class="form-group">
+          <label for="appt-patient">Patient *</label>
+          <select id="appt-patient" required></select>
+          <span class="field-hint" id="appt-no-patient-hint" style="display: none; color: var(--warning);">
+            No patients found yet. Please add a patient in the Patients tab first.
+          </span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="appt-date">Date *</label>
+            <input type="date" id="appt-date" required />
+          </div>
+          <div class="form-group">
+            <label for="appt-time">Start Time *</label>
+            <input type="time" id="appt-time" required step="900" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="appt-duration">Duration *</label>
+            <select id="appt-duration" required>
+              <option value="15">15 minutes</option>
+              <option value="30" selected>30 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="60">60 minutes (1 hr)</option>
+              <option value="90">90 minutes (1.5 hrs)</option>
+              <option value="120">120 minutes (2 hrs)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="appt-status">Status</label>
+            <select id="appt-status">
+              <option value="scheduled">Scheduled</option>
+              <option value="completed">Completed</option>
+              <option value="missed">Missed (No-show)</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="appt-reason">Reason / Treatment *</label>
+          <input type="text" id="appt-reason" required placeholder="e.g., Regular Checkup, Toothache, Scaling, Root Canal" />
+        </div>
+
+        <div class="form-group">
+          <label for="appt-notes">Reception / Doctor Notes (Optional)</label>
+          <textarea id="appt-notes" placeholder="Any prep instructions or notes for this visit..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <div>
+            <button type="button" id="delete-appt-btn" class="btn btn-danger btn-sm hidden">🗑️ Delete</button>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="cancel-appt-modal-btn" class="btn btn-outline">Cancel</button>
+            <button type="submit" id="save-appt-btn" class="btn btn-primary">Save Appointment</button>
+          </div>
         </div>
       </form>
     </div>
@@ -1017,6 +1480,9 @@
       addDoc,
       updateDoc,
       deleteDoc,
+      getDocs,
+      query,
+      where,
       onSnapshot,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -1027,18 +1493,16 @@
     const CLINIC_NAME = "SmileCare Dental Clinic";
 
     // =====================================================
-    // === PASTE YOUR FIREBASE CONFIG BELOW ===
-    // Replace everything inside { ... } with your real values
-    // from Firebase -> Project settings -> Your apps
+    // FIREBASE CONFIG (Already configured for app01-dentist)
     // =====================================================
-     const firebaseConfig = {
-  apiKey: "AIzaSyAe1CJ27uWu_K8oL4J_UMCywldWaslXFkc",
-  authDomain: "app01-dentist.firebaseapp.com",
-  projectId: "app01-dentist",
-  storageBucket: "app01-dentist.firebasestorage.app",
-  messagingSenderId: "796953318444",
-  appId: "1:796953318444:web:56a017c5b73889bd55ad89"
-};
+    const firebaseConfig = {
+      apiKey: "AIzaSyAe1CJ27uWu_K8oL4J_UMCywldWaslXFkc",
+      authDomain: "app01-dentist.firebaseapp.com",
+      projectId: "app01-dentist",
+      storageBucket: "app01-dentist.firebasestorage.app",
+      messagingSenderId: "796953318444",
+      appId: "1:796953318444:web:56a017c5b73889bd55ad89"
+    };
 
     // Set clinic name in headings and browser tab
     document.title = CLINIC_NAME;
@@ -1049,8 +1513,12 @@
     let auth = null;
     let db = null;
     let patients = [];
+    let appointments = [];
     let selectedPatientId = null;
+    let calendarView = "day"; // "day" or "week"
+    let calendarDate = todayISO();
     let unsubscribePatients = null;
+    let unsubscribeAppointments = null;
     let toastTimer = null;
 
     // UI Elements
@@ -1071,8 +1539,11 @@
     const toastEl = document.getElementById("toast");
 
     // Dashboard Elements
+    const statTodayAppts = document.getElementById("stat-today-appts");
     const statTotalPatients = document.getElementById("stat-total-patients");
     const statTotalTreatments = document.getElementById("stat-total-treatments");
+    const dashTodayDateLabel = document.getElementById("dash-today-date-label");
+    const dashTodayList = document.getElementById("dash-today-list");
 
     // Patients Elements
     const patientsListView = document.getElementById("patients-list-view");
@@ -1081,24 +1552,45 @@
     const patientSearchInput = document.getElementById("patient-search");
     const patientsListContainer = document.getElementById("patients-list-container");
 
-    // Detail Elements
+    // Patient Detail Elements
     const detailName = document.getElementById("detail-name");
     const detailPhone = document.getElementById("detail-phone");
     const detailEmail = document.getElementById("detail-email");
     const detailDob = document.getElementById("detail-dob");
     const detailNotesWrap = document.getElementById("detail-notes-wrap");
     const detailNotes = document.getElementById("detail-notes");
+    const detailAppointmentsContainer = document.getElementById("detail-appointments-container");
     const treatmentForm = document.getElementById("treatment-form");
     const treatmentListContainer = document.getElementById("treatment-list-container");
 
-    // Modal Elements
+    // Patient Modal Elements
     const patientModal = document.getElementById("patient-modal");
     const patientModalTitle = document.getElementById("patient-modal-title");
     const patientForm = document.getElementById("patient-form");
     const patientFormError = document.getElementById("patient-form-error");
     const savePatientBtn = document.getElementById("save-patient-btn");
 
-    // Helper Functions
+    // Calendar Elements
+    const calViewDayBtn = document.getElementById("cal-view-day");
+    const calViewWeekBtn = document.getElementById("cal-view-week");
+    const calDatePicker = document.getElementById("cal-date-picker");
+    const calRangeLabel = document.getElementById("cal-range-label");
+    const calendarContent = document.getElementById("calendar-content");
+
+    // Appointment Modal Elements
+    const apptModal = document.getElementById("appt-modal");
+    const apptModalTitle = document.getElementById("appt-modal-title");
+    const apptForm = document.getElementById("appt-form");
+    const apptFormError = document.getElementById("appt-form-error");
+    const apptConflictLive = document.getElementById("appt-conflict-live");
+    const apptPatientSelect = document.getElementById("appt-patient");
+    const apptNoPatientHint = document.getElementById("appt-no-patient-hint");
+    const deleteApptBtn = document.getElementById("delete-appt-btn");
+    const saveApptBtn = document.getElementById("save-appt-btn");
+
+    // =====================================================
+    // DATE, TIME & HELPER FUNCTIONS
+    // =====================================================
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -1117,22 +1609,53 @@
       }, 2800);
     }
 
-    function todayISO() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
+    function dateToISO(dt) {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      const d = String(dt.getDate()).padStart(2, "0");
       return `${y}-${m}-${d}`;
+    }
+
+    function isoToLocalDate(iso) {
+      const parts = (iso || "").split("-");
+      if (parts.length !== 3) return new Date();
+      return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    }
+
+    function todayISO() {
+      return dateToISO(new Date());
+    }
+
+    function addDaysISO(iso, days) {
+      const dt = isoToLocalDate(iso);
+      dt.setDate(dt.getDate() + days);
+      return dateToISO(dt);
+    }
+
+    function getMondayISO(iso) {
+      const dt = isoToLocalDate(iso);
+      const day = dt.getDay(); // 0 = Sun, 1 = Mon, ...
+      const diff = day === 0 ? -6 : 1 - day;
+      dt.setDate(dt.getDate() + diff);
+      return dateToISO(dt);
     }
 
     function formatDisplayDate(isoDate) {
       if (!isoDate) return "Not provided";
-      const parts = isoDate.split("-");
-      if (parts.length !== 3) return isoDate;
-      const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      const dt = isoToLocalDate(isoDate);
       return dt.toLocaleDateString(undefined, {
         day: "numeric",
         month: "short",
+        year: "numeric"
+      });
+    }
+
+    function formatLongDate(isoDate) {
+      const dt = isoToLocalDate(isoDate);
+      return dt.toLocaleDateString(undefined, {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
         year: "numeric"
       });
     }
@@ -1153,7 +1676,45 @@
       return age >= 0 ? `${age} yrs` : "";
     }
 
-    // Initialize Firebase
+    function timeToMinutes(hhmm) {
+      if (!hhmm || !hhmm.includes(":")) return 0;
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function minutesToHHMM(totalMinutes) {
+      const h = Math.floor(totalMinutes / 60);
+      const m = totalMinutes % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+    }
+
+    function formatTime12(hhmm) {
+      if (!hhmm || !hhmm.includes(":")) return hhmm || "";
+      const [hRaw, m] = hhmm.split(":").map(Number);
+      const ampm = hRaw >= 12 ? "PM" : "AM";
+      const h = hRaw % 12 === 0 ? 12 : hRaw % 12;
+      return `${h}:${String(m).padStart(2, "0")} ${ampm}`;
+    }
+
+    function getPatientDisplayName(appt) {
+      const found = patients.find((p) => p.id === appt.patientId);
+      return found ? found.name : (appt.patientName || "Unknown Patient");
+    }
+
+    function findConflictingAppointment(list, date, startMin, endMin, ignoreId) {
+      return list.find((a) => {
+        if (a.date !== date) return false;
+        if (ignoreId && a.id === ignoreId) return false;
+        if (a.status === "cancelled") return false;
+        const aStart = timeToMinutes(a.startTime);
+        const aEnd = aStart + (Number(a.duration) || 30);
+        return startMin < aEnd && endMin > aStart;
+      });
+    }
+
+    // =====================================================
+    // FIREBASE INITIALIZATION & AUTH
+    // =====================================================
     const isConfigMissing =
       !firebaseConfig.apiKey ||
       firebaseConfig.apiKey.includes("PASTE_YOUR");
@@ -1174,7 +1735,8 @@
           loginScreen.classList.add("hidden");
           appScreen.classList.remove("hidden");
           staffEmailDisplay.textContent = user.email;
-          startPatientsSync();
+          calDatePicker.value = calendarDate;
+          startLiveSync();
         } else {
           stopAllSyncAndClearData();
           appScreen.classList.add("hidden");
@@ -1184,9 +1746,9 @@
       });
     }
 
-    // Real-Time Sync for Patients
-    function startPatientsSync() {
+    function startLiveSync() {
       if (unsubscribePatients) unsubscribePatients();
+      if (unsubscribeAppointments) unsubscribeAppointments();
 
       dbStatusBox.className = "status-box";
       dbStatusTitle.textContent = "Connecting to secure database...";
@@ -1206,13 +1768,9 @@
           dbStatusBox.className = "status-box ok";
           dbStatusTitle.textContent = "✅ Secure Database Connected (Live Sync Active)";
           dbStatusDetail.textContent =
-            "Patient records sync automatically across logged-in clinic devices.";
+            "Patients and appointments sync automatically across logged-in clinic devices.";
 
-          updateDashboardStats();
-          renderPatientsList();
-          if (selectedPatientId) {
-            renderPatientDetail(selectedPatientId);
-          }
+          refreshAllViews();
         },
         (err) => {
           dbStatusBox.className = "status-box fail";
@@ -1222,6 +1780,37 @@
             ". Check that Firestore Rules are published.";
         }
       );
+
+      unsubscribeAppointments = onSnapshot(
+        collection(db, "appointments"),
+        (snapshot) => {
+          appointments = snapshot.docs.map((d) => ({
+            id: d.id,
+            ...d.data()
+          }));
+          appointments.sort((a, b) => {
+            const cmpDate = (a.date || "").localeCompare(b.date || "");
+            if (cmpDate !== 0) return cmpDate;
+            return (a.startTime || "").localeCompare(b.startTime || "");
+          });
+
+          refreshAllViews();
+        },
+        (err) => {
+          dbStatusBox.className = "status-box fail";
+          dbStatusTitle.textContent = "❌ Appointments Sync Failed";
+          dbStatusDetail.textContent = "Error: " + (err.code || err.message);
+        }
+      );
+    }
+
+    function refreshAllViews() {
+      updateDashboard();
+      renderPatientsList();
+      if (selectedPatientId) {
+        renderPatientDetail(selectedPatientId);
+      }
+      renderCalendar();
     }
 
     function stopAllSyncAndClearData() {
@@ -1229,13 +1818,23 @@
         unsubscribePatients();
         unsubscribePatients = null;
       }
+      if (unsubscribeAppointments) {
+        unsubscribeAppointments();
+        unsubscribeAppointments = null;
+      }
       patients = [];
+      appointments = [];
       selectedPatientId = null;
       patientsListContainer.innerHTML = "";
       treatmentListContainer.innerHTML = "";
+      detailAppointmentsContainer.innerHTML = "";
+      calendarContent.innerHTML = "";
+      dashTodayList.innerHTML = "";
+      statTodayAppts.textContent = "0";
       statTotalPatients.textContent = "0";
       statTotalTreatments.textContent = "0";
       closePatientModal();
+      closeApptModal();
       showPatientsListSubView();
     }
 
@@ -1281,7 +1880,9 @@
       await signOut(auth);
     });
 
-    // Tab Navigation
+    // =====================================================
+    // TAB NAVIGATION
+    // =====================================================
     const navButtons = document.querySelectorAll(".nav-btn");
     const tabPanels = document.querySelectorAll(".tab-panel");
 
@@ -1295,14 +1896,17 @@
       if (tabName === "patients") {
         showPatientsListSubView();
       }
+      if (tabName === "calendar") {
+        renderCalendar();
+      }
     }
 
     navButtons.forEach((btn) => {
       btn.addEventListener("click", () => showTab(btn.dataset.tab));
     });
 
-    document.querySelectorAll("[data-jump]").forEach((tile) => {
-      tile.addEventListener("click", () => showTab(tile.dataset.jump));
+    document.querySelectorAll("[data-jump]").forEach((el) => {
+      el.addEventListener("click", () => showTab(el.dataset.jump));
     });
 
     document.getElementById("dash-add-patient-btn").addEventListener("click", () => {
@@ -1310,17 +1914,70 @@
       openPatientModal(null);
     });
 
-    // Dashboard Stats
-    function updateDashboardStats() {
+    document.getElementById("dash-book-appt-btn").addEventListener("click", () => {
+      showTab("calendar");
+      openApptModal({ date: todayISO(), startTime: "10:00" });
+    });
+
+    // =====================================================
+    // DASHBOARD RENDER
+    // =====================================================
+    function updateDashboard() {
+      const today = todayISO();
+      dashTodayDateLabel.textContent = formatLongDate(today);
+
+      const todayAppts = appointments.filter((a) => a.date === today);
+      const activeTodayCount = todayAppts.filter((a) => a.status !== "cancelled").length;
+
+      statTodayAppts.textContent = String(activeTodayCount);
       statTotalPatients.textContent = String(patients.length);
+
       const totalTreatments = patients.reduce(
         (sum, p) => sum + (Array.isArray(p.treatments) ? p.treatments.length : 0),
         0
       );
       statTotalTreatments.textContent = String(totalTreatments);
+
+      if (todayAppts.length === 0) {
+        dashTodayList.innerHTML = `
+          <div class="empty-state">
+            <p>No appointments scheduled for today yet.</p>
+          </div>
+        `;
+      } else {
+        dashTodayList.innerHTML = todayAppts
+          .map((a) => {
+            const endTime = a.endTime || minutesToHHMM(timeToMinutes(a.startTime) + (Number(a.duration) || 30));
+            return `
+              <div class="appt-card status-card-${escapeHtml(a.status || "scheduled")}">
+                <div>
+                  <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:4px;">
+                    <strong>🕒 ${escapeHtml(formatTime12(a.startTime))} – ${escapeHtml(formatTime12(endTime))}</strong>
+                    <span class="status-pill status-${escapeHtml(a.status || "scheduled")}">${escapeHtml(a.status || "scheduled")}</span>
+                  </div>
+                  <div class="appt-title">${escapeHtml(getPatientDisplayName(a))}</div>
+                  <div class="appt-sub">${escapeHtml(a.reason || "Dental Visit")}</div>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-edit-appt="${escapeHtml(a.id)}">
+                  ✏️ Edit / Status
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+      }
     }
 
-    // Render Patient List
+    dashTodayList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-edit-appt]");
+      if (!btn) return;
+      const appt = appointments.find((a) => a.id === btn.dataset.editAppt);
+      if (appt) openApptModal(appt);
+    });
+
+    // =====================================================
+    // PATIENTS LIST & DETAIL
+    // =====================================================
     function renderPatientsList() {
       const term = patientSearchInput.value.trim().toLowerCase();
       const filtered = patients.filter((p) => {
@@ -1399,7 +2056,6 @@
       openPatientDetail(row.dataset.openPatient);
     });
 
-    // Sub-views inside Patients Tab
     function showPatientsListSubView() {
       selectedPatientId = null;
       patientDetailView.classList.add("hidden");
@@ -1443,13 +2099,47 @@
         detailNotesWrap.classList.add("hidden");
       }
 
-      // Render treatments newest first
+      // Patient's Appointments (newest first)
+      const ptAppts = appointments
+        .filter((a) => a.patientId === patient.id)
+        .sort((a, b) => (b.date + b.startTime).localeCompare(a.date + a.startTime));
+
+      if (ptAppts.length === 0) {
+        detailAppointmentsContainer.innerHTML = `
+          <div class="empty-state" style="padding: 20px;">
+            <p>No appointments booked for this patient yet.</p>
+          </div>
+        `;
+      } else {
+        detailAppointmentsContainer.innerHTML = ptAppts
+          .map((a) => {
+            const endTime = a.endTime || minutesToHHMM(timeToMinutes(a.startTime) + (Number(a.duration) || 30));
+            return `
+              <div class="appt-card status-card-${escapeHtml(a.status || "scheduled")}">
+                <div>
+                  <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:4px;">
+                    <strong>📅 ${escapeHtml(formatDisplayDate(a.date))} • ${escapeHtml(formatTime12(a.startTime))} – ${escapeHtml(formatTime12(endTime))}</strong>
+                    <span class="status-pill status-${escapeHtml(a.status || "scheduled")}">${escapeHtml(a.status || "scheduled")}</span>
+                  </div>
+                  <div class="appt-sub" style="color: var(--text); font-weight: 600;">${escapeHtml(a.reason || "Dental Visit")}</div>
+                  ${a.notes ? `<div class="appt-sub">${escapeHtml(a.notes)}</div>` : ""}
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-edit-appt="${escapeHtml(a.id)}">
+                  ✏️ Edit
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      // Treatments (newest first)
       const list = Array.isArray(patient.treatments) ? [...patient.treatments] : [];
       list.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
       if (list.length === 0) {
         treatmentListContainer.innerHTML = `
-          <div class="empty-state">
+          <div class="empty-state" style="padding: 20px;">
             <p>No treatments recorded yet. Tap <strong>➕ Log Treatment</strong> to add one.</p>
           </div>
         `;
@@ -1479,9 +2169,21 @@
       }
     }
 
+    detailAppointmentsContainer.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-edit-appt]");
+      if (!btn) return;
+      const appt = appointments.find((a) => a.id === btn.dataset.editAppt);
+      if (appt) openApptModal(appt);
+    });
+
     document.getElementById("back-to-patients-btn").addEventListener("click", showPatientsListSubView);
 
-    // Add / Edit Patient Modal
+    document.getElementById("detail-book-appt-btn").addEventListener("click", () => {
+      if (!selectedPatientId) return;
+      openApptModal({ patientId: selectedPatientId, date: todayISO(), startTime: "10:00" });
+    });
+
+    // Patient Modal CRUD
     function openPatientModal(patient) {
       patientFormError.classList.add("hidden");
       patientForm.reset();
@@ -1567,7 +2269,6 @@
       }
     });
 
-    // Delete Patient
     document.getElementById("delete-patient-btn").addEventListener("click", async () => {
       const patient = patients.find((p) => p.id === selectedPatientId);
       if (!patient) return;
@@ -1586,7 +2287,7 @@
       }
     });
 
-    // Treatment History Form
+    // Treatment History CRUD
     document.getElementById("toggle-treatment-form-btn").addEventListener("click", () => {
       treatmentForm.classList.toggle("hidden");
       if (!treatmentForm.classList.contains("hidden")) {
@@ -1638,7 +2339,6 @@
       }
     });
 
-    // Delete Individual Treatment
     treatmentListContainer.addEventListener("click", async (e) => {
       const btn = e.target.closest("[data-delete-treatment]");
       if (!btn) return;
@@ -1658,6 +2358,469 @@
         showToast("Treatment entry removed");
       } catch (err) {
         alert("Could not remove treatment: " + (err.message || err.code));
+      }
+    });
+
+    // =====================================================
+    // CALENDAR VIEW (DAY & WEEK)
+    // =====================================================
+    calViewDayBtn.addEventListener("click", () => {
+      calendarView = "day";
+      calViewDayBtn.classList.add("active");
+      calViewWeekBtn.classList.remove("active");
+      renderCalendar();
+    });
+
+    calViewWeekBtn.addEventListener("click", () => {
+      calendarView = "week";
+      calViewWeekBtn.classList.add("active");
+      calViewDayBtn.classList.remove("active");
+      renderCalendar();
+    });
+
+    document.getElementById("cal-prev-btn").addEventListener("click", () => {
+      calendarDate = addDaysISO(calendarDate, calendarView === "week" ? -7 : -1);
+      calDatePicker.value = calendarDate;
+      renderCalendar();
+    });
+
+    document.getElementById("cal-next-btn").addEventListener("click", () => {
+      calendarDate = addDaysISO(calendarDate, calendarView === "week" ? 7 : 1);
+      calDatePicker.value = calendarDate;
+      renderCalendar();
+    });
+
+    document.getElementById("cal-today-btn").addEventListener("click", () => {
+      calendarDate = todayISO();
+      calDatePicker.value = calendarDate;
+      renderCalendar();
+    });
+
+    calDatePicker.addEventListener("change", () => {
+      if (calDatePicker.value) {
+        calendarDate = calDatePicker.value;
+        renderCalendar();
+      }
+    });
+
+    document.getElementById("open-book-appt-btn").addEventListener("click", () => {
+      openApptModal({ date: calendarDate, startTime: "10:00" });
+    });
+
+    function renderCalendar() {
+      calDatePicker.value = calendarDate;
+      if (calendarView === "day") {
+        renderDayView();
+      } else {
+        renderWeekView();
+      }
+    }
+
+    function renderDayAppointmentCard(a) {
+      const endTime = a.endTime || minutesToHHMM(timeToMinutes(a.startTime) + (Number(a.duration) || 30));
+      const status = a.status || "scheduled";
+      return `
+        <div class="appt-card status-card-${escapeHtml(status)}">
+          <div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:4px;">
+              <strong>🕒 ${escapeHtml(formatTime12(a.startTime))} – ${escapeHtml(formatTime12(endTime))} (${escapeHtml(a.duration || 30)} min)</strong>
+              <span class="status-pill status-${escapeHtml(status)}">${escapeHtml(status)}</span>
+            </div>
+            <div class="appt-title">${escapeHtml(getPatientDisplayName(a))}</div>
+            <div class="appt-sub">${escapeHtml(a.reason || "Dental Visit")}${a.notes ? " • " + escapeHtml(a.notes) : ""}</div>
+          </div>
+          <div class="appt-actions">
+            ${status !== "completed" ? `<button type="button" class="btn btn-success btn-sm" data-quick-status="completed" data-appt-id="${escapeHtml(a.id)}">✓ Done</button>` : ""}
+            ${status !== "missed" ? `<button type="button" class="btn btn-warning btn-sm" data-quick-status="missed" data-appt-id="${escapeHtml(a.id)}">Missed</button>` : ""}
+            ${status !== "cancelled" ? `<button type="button" class="btn btn-danger btn-sm" data-quick-status="cancelled" data-appt-id="${escapeHtml(a.id)}">Cancel</button>` : ""}
+            <button type="button" class="btn btn-outline btn-sm" data-edit-appt="${escapeHtml(a.id)}">✏️ Edit</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDayView() {
+      const isToday = calendarDate === todayISO();
+      calRangeLabel.textContent = formatLongDate(calendarDate) + (isToday ? " (Today)" : "");
+
+      const dayAppts = appointments.filter((a) => a.date === calendarDate);
+      const START_MIN = 8 * 60 + 30;  // 8:30 AM
+      const END_MIN = 20 * 60;        // 8:00 PM
+
+      let html = "";
+
+      // Show any appointments booked outside standard 8:30 AM – 8:00 PM hours
+      const outsideAppts = dayAppts.filter((a) => {
+        const m = timeToMinutes(a.startTime);
+        return m < START_MIN || m >= END_MIN;
+      });
+
+      if (outsideAppts.length > 0) {
+        html += `<div style="margin-bottom: 16px;">
+          <p class="muted" style="font-weight: 700; margin-bottom: 8px;">Outside Standard Clinic Hours</p>
+          <div class="treatment-list">${outsideAppts.map(renderDayAppointmentCard).join("")}</div>
+        </div>`;
+      }
+
+      html += `<div class="day-schedule">`;
+
+      for (let slotMin = START_MIN; slotMin < END_MIN; slotMin += 30) {
+        const slotHHMM = minutesToHHMM(slotMin);
+        const slotEndMin = slotMin + 30;
+
+        // Appointments starting inside this 30-min bucket
+        const startingHere = dayAppts.filter((a) => {
+          const m = timeToMinutes(a.startTime);
+          return m >= slotMin && m < slotEndMin;
+        });
+
+        // Active (non-cancelled) appointment covering this slot from an earlier time
+        const carriedOver = dayAppts.find((a) => {
+          if (a.status === "cancelled") return false;
+          const aStart = timeToMinutes(a.startTime);
+          const aEnd = aStart + (Number(a.duration) || 30);
+          return aStart < slotMin && aEnd > slotMin;
+        });
+
+        const hasActiveStartingHere = startingHere.some((a) => a.status !== "cancelled");
+
+        let bodyHtml = "";
+
+        if (startingHere.length > 0) {
+          bodyHtml += startingHere.map(renderDayAppointmentCard).join("");
+        }
+
+        if (carriedOver) {
+          const cEnd = carriedOver.endTime || minutesToHHMM(timeToMinutes(carriedOver.startTime) + (Number(carriedOver.duration) || 30));
+          bodyHtml += `<div class="slot-continued">↳ Occupied: <strong style="margin: 0 5px;">${escapeHtml(getPatientDisplayName(carriedOver))}</strong> (until ${escapeHtml(formatTime12(cEnd))})</div>`;
+        } else if (!hasActiveStartingHere) {
+          bodyHtml += `
+            <button type="button" class="slot-open-btn" data-book-slot="${escapeHtml(calendarDate)}" data-book-time="${escapeHtml(slotHHMM)}">
+              ➕ Open — Tap to book ${escapeHtml(formatTime12(slotHHMM))}
+            </button>
+          `;
+        }
+
+        html += `
+          <div class="slot-row">
+            <div class="slot-time-col">${escapeHtml(formatTime12(slotHHMM))}</div>
+            <div class="slot-body">${bodyHtml}</div>
+          </div>
+        `;
+      }
+
+      html += `</div>`;
+      calendarContent.innerHTML = html;
+    }
+
+    function renderWeekView() {
+      const mondayISO = getMondayISO(calendarDate);
+      const sundayISO = addDaysISO(mondayISO, 6);
+      const today = todayISO();
+
+      calRangeLabel.textContent = `Week of ${formatDisplayDate(mondayISO)} – ${formatDisplayDate(sundayISO)}`;
+
+      let html = `<div class="week-grid">`;
+
+      for (let i = 0; i < 7; i++) {
+        const dayISO = addDaysISO(mondayISO, i);
+        const dt = isoToLocalDate(dayISO);
+        const dayName = dt.toLocaleDateString(undefined, { weekday: "short" });
+        const dayNum = dt.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+        const isToday = dayISO === today;
+
+        const dayAppts = appointments.filter((a) => a.date === dayISO);
+
+        html += `
+          <div class="week-col ${isToday ? "is-today" : ""}">
+            <div class="week-col-header" data-jump-day="${escapeHtml(dayISO)}" title="Open Day View">
+              <div>
+                <div class="week-day-name">${escapeHtml(dayName)}</div>
+                <div class="week-day-num">${escapeHtml(dayNum)}</div>
+              </div>
+              <span class="badge" style="font-size: 0.75rem;">${dayAppts.filter((a) => a.status !== "cancelled").length}</span>
+            </div>
+            ${
+              dayAppts.length === 0
+                ? `<p class="muted" style="font-size: 0.82rem; padding: 8px 2px;">No bookings</p>`
+                : dayAppts
+                    .map(
+                      (a) => `
+                        <button type="button" class="week-appt-chip chip-${escapeHtml(a.status || "scheduled")}" data-edit-appt="${escapeHtml(a.id)}">
+                          <div class="week-chip-time">${escapeHtml(formatTime12(a.startTime))} (${escapeHtml(a.duration || 30)}m)</div>
+                          <div class="week-chip-name">${escapeHtml(getPatientDisplayName(a))}</div>
+                          <div class="week-chip-reason">${escapeHtml(a.reason || "")}</div>
+                        </button>
+                      `
+                    )
+                    .join("")
+            }
+            <button type="button" class="week-add-btn" data-book-slot="${escapeHtml(dayISO)}" data-book-time="10:00">
+              + Book
+            </button>
+          </div>
+        `;
+      }
+
+      html += `</div>`;
+      calendarContent.innerHTML = html;
+    }
+
+    // Calendar Click Actions (Delegated)
+    calendarContent.addEventListener("click", async (e) => {
+      const bookBtn = e.target.closest("[data-book-slot]");
+      if (bookBtn) {
+        openApptModal({
+          date: bookBtn.dataset.bookSlot,
+          startTime: bookBtn.dataset.bookTime || "10:00"
+        });
+        return;
+      }
+
+      const editBtn = e.target.closest("[data-edit-appt]");
+      if (editBtn) {
+        const appt = appointments.find((a) => a.id === editBtn.dataset.editAppt);
+        if (appt) openApptModal(appt);
+        return;
+      }
+
+      const statusBtn = e.target.closest("[data-quick-status]");
+      if (statusBtn) {
+        const id = statusBtn.dataset.apptId;
+        const newStatus = statusBtn.dataset.quickStatus;
+        await updateAppointmentStatus(id, newStatus);
+        return;
+      }
+
+      const jumpDay = e.target.closest("[data-jump-day]");
+      if (jumpDay) {
+        calendarDate = jumpDay.dataset.jumpDay;
+        calendarView = "day";
+        calViewDayBtn.classList.add("active");
+        calViewWeekBtn.classList.remove("active");
+        renderCalendar();
+      }
+    });
+
+    async function updateAppointmentStatus(apptId, newStatus) {
+      if (!db || !apptId) return;
+      try {
+        await updateDoc(doc(db, "appointments", apptId), {
+          status: newStatus,
+          updatedAt: serverTimestamp()
+        });
+        showToast("Marked as " + newStatus);
+      } catch (err) {
+        alert("Could not update status: " + (err.message || err.code));
+      }
+    }
+
+    // =====================================================
+    // BOOK / EDIT APPOINTMENT MODAL & DOUBLE-BOOKING CHECK
+    // =====================================================
+    function populatePatientDropdown(selectedId) {
+      if (patients.length === 0) {
+        apptPatientSelect.innerHTML = `<option value="">-- Add a patient first --</option>`;
+        apptNoPatientHint.style.display = "block";
+        saveApptBtn.disabled = true;
+        return;
+      }
+
+      apptNoPatientHint.style.display = "none";
+      saveApptBtn.disabled = false;
+
+      const options = [`<option value="">-- Select a patient --</option>`];
+      patients.forEach((p) => {
+        const label = `${p.name}${p.phone ? " (" + p.phone + ")" : ""}`;
+        options.push(`<option value="${escapeHtml(p.id)}">${escapeHtml(label)}</option>`);
+      });
+      apptPatientSelect.innerHTML = options.join("");
+      if (selectedId) {
+        apptPatientSelect.value = selectedId;
+      }
+    }
+
+    function openApptModal(prefill = {}) {
+      apptFormError.classList.add("hidden");
+      apptConflictLive.classList.add("hidden");
+      apptForm.reset();
+
+      const isEdit = Boolean(prefill.id);
+      populatePatientDropdown(prefill.patientId || "");
+
+      if (isEdit) {
+        apptModalTitle.textContent = "Edit Appointment";
+        saveApptBtn.textContent = "Save Changes";
+        deleteApptBtn.classList.remove("hidden");
+        document.getElementById("appt-id").value = prefill.id;
+        document.getElementById("appt-date").value = prefill.date || todayISO();
+        document.getElementById("appt-time").value = prefill.startTime || "10:00";
+        document.getElementById("appt-duration").value = String(prefill.duration || 30);
+        document.getElementById("appt-status").value = prefill.status || "scheduled";
+        document.getElementById("appt-reason").value = prefill.reason || "";
+        document.getElementById("appt-notes").value = prefill.notes || "";
+      } else {
+        apptModalTitle.textContent = "Book Appointment";
+        saveApptBtn.textContent = "Save Appointment";
+        deleteApptBtn.classList.add("hidden");
+        document.getElementById("appt-id").value = "";
+        document.getElementById("appt-date").value = prefill.date || calendarDate || todayISO();
+        document.getElementById("appt-time").value = prefill.startTime || "10:00";
+        document.getElementById("appt-duration").value = "30";
+        document.getElementById("appt-status").value = "scheduled";
+      }
+
+      apptModal.classList.remove("hidden");
+      checkLiveConflict();
+    }
+
+    function closeApptModal() {
+      apptModal.classList.add("hidden");
+    }
+
+    function checkLiveConflict() {
+      const id = document.getElementById("appt-id").value;
+      const date = document.getElementById("appt-date").value;
+      const startTime = document.getElementById("appt-time").value;
+      const duration = Number(document.getElementById("appt-duration").value) || 30;
+      const status = document.getElementById("appt-status").value;
+
+      if (!date || !startTime || status === "cancelled") {
+        apptConflictLive.classList.add("hidden");
+        return null;
+      }
+
+      const startMin = timeToMinutes(startTime);
+      const endMin = startMin + duration;
+      const conflict = findConflictingAppointment(appointments, date, startMin, endMin, id);
+
+      if (conflict) {
+        const cEnd = conflict.endTime || minutesToHHMM(timeToMinutes(conflict.startTime) + (Number(conflict.duration) || 30));
+        apptConflictLive.innerHTML =
+          `<strong>⛔ Double-Booking Blocked:</strong> ${escapeHtml(getPatientDisplayName(conflict))} is already booked from ` +
+          `<strong>${escapeHtml(formatTime12(conflict.startTime))} – ${escapeHtml(formatTime12(cEnd))}</strong> on ${escapeHtml(formatDisplayDate(date))}. ` +
+          `Please choose another time or cancel the conflicting appointment.`;
+        apptConflictLive.classList.remove("hidden");
+      } else {
+        apptConflictLive.classList.add("hidden");
+      }
+      return conflict;
+    }
+
+    ["appt-date", "appt-time", "appt-duration", "appt-status"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", checkLiveConflict);
+      document.getElementById(id).addEventListener("input", checkLiveConflict);
+    });
+
+    document.getElementById("close-appt-modal-btn").addEventListener("click", closeApptModal);
+    document.getElementById("cancel-appt-modal-btn").addEventListener("click", closeApptModal);
+    apptModal.addEventListener("click", (e) => {
+      if (e.target === apptModal) closeApptModal();
+    });
+
+    apptForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!db) return;
+
+      apptFormError.classList.add("hidden");
+
+      const id = document.getElementById("appt-id").value;
+      const patientId = apptPatientSelect.value;
+      const date = document.getElementById("appt-date").value;
+      const startTime = document.getElementById("appt-time").value;
+      const duration = Number(document.getElementById("appt-duration").value) || 30;
+      const status = document.getElementById("appt-status").value || "scheduled";
+      const reason = document.getElementById("appt-reason").value.trim();
+      const notes = document.getElementById("appt-notes").value.trim();
+
+      if (!patientId || !date || !startTime || !reason) {
+        apptFormError.textContent = "Please fill in Patient, Date, Start Time, and Reason.";
+        apptFormError.classList.remove("hidden");
+        return;
+      }
+
+      const startMin = timeToMinutes(startTime);
+      const endMin = startMin + duration;
+      const endTime = minutesToHHMM(endMin);
+
+      if (endMin > 24 * 60) {
+        apptFormError.textContent = "Appointment cannot extend past midnight.";
+        apptFormError.classList.remove("hidden");
+        return;
+      }
+
+      saveApptBtn.disabled = true;
+      saveApptBtn.textContent = "Checking slot...";
+
+      try {
+        if (status !== "cancelled") {
+          const daySnap = await getDocs(
+            query(collection(db, "appointments"), where("date", "==", date))
+          );
+          const freshDayAppts = daySnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          const conflict = findConflictingAppointment(freshDayAppts, date, startMin, endMin, id);
+
+          if (conflict) {
+            const cEnd = conflict.endTime || minutesToHHMM(timeToMinutes(conflict.startTime) + (Number(conflict.duration) || 30));
+            apptConflictLive.innerHTML =
+              `<strong>⛔ Double-Booking Blocked:</strong> ${escapeHtml(getPatientDisplayName(conflict))} is already booked from ` +
+              `<strong>${escapeHtml(formatTime12(conflict.startTime))} – ${escapeHtml(formatTime12(cEnd))}</strong>. Please pick a different slot.`;
+            apptConflictLive.classList.remove("hidden");
+            saveApptBtn.disabled = false;
+            saveApptBtn.textContent = id ? "Save Changes" : "Save Appointment";
+            return;
+          }
+        }
+
+        const patient = patients.find((p) => p.id === patientId);
+        const payload = {
+          patientId,
+          patientName: patient ? patient.name : "",
+          patientPhone: patient ? (patient.phone || "") : "",
+          patientEmail: patient ? (patient.email || "") : "",
+          date,
+          startTime,
+          endTime,
+          duration,
+          status,
+          reason,
+          notes,
+          updatedAt: serverTimestamp()
+        };
+
+        if (id) {
+          await updateDoc(doc(db, "appointments", id), payload);
+          showToast("Appointment updated");
+        } else {
+          payload.reminderSent = false;
+          payload.createdAt = serverTimestamp();
+          await addDoc(collection(db, "appointments"), payload);
+          showToast("Appointment booked");
+        }
+
+        calendarDate = date;
+        closeApptModal();
+      } catch (err) {
+        apptFormError.textContent = "Could not save appointment: " + (err.message || err.code);
+        apptFormError.classList.remove("hidden");
+      } finally {
+        saveApptBtn.disabled = false;
+        saveApptBtn.textContent = id ? "Save Changes" : "Save Appointment";
+      }
+    });
+
+    deleteApptBtn.addEventListener("click", async () => {
+      const id = document.getElementById("appt-id").value;
+      if (!id) return;
+      if (!confirm("Permanently delete this appointment?\n\nTip: If you want it counted in Cancelled reports, change Status to 'Cancelled' instead.")) {
+        return;
+      }
+      try {
+        await deleteDoc(doc(db, "appointments", id));
+        closeApptModal();
+        showToast("Appointment deleted");
+      } catch (err) {
+        alert("Could not delete appointment: " + (err.message || err.code));
       }
     });
   </script>
