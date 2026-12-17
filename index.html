@@ -470,7 +470,7 @@
     /* Dashboard Stats & Quick Tiles */
     .stats-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 14px;
       margin-top: 18px;
     }
@@ -483,13 +483,13 @@
     }
 
     .stat-label {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
       font-weight: 600;
     }
 
     .stat-value {
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       font-weight: 700;
       color: var(--primary);
       margin-top: 4px;
@@ -1067,15 +1067,141 @@
       margin-bottom: 18px;
     }
 
-    .message-preview-box {
+    /* Reports Section */
+    .report-switcher {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .report-type-btn {
+      min-height: 54px;
+      padding: 10px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .report-type-btn:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .report-type-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .report-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.9rem;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .report-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .report-filter-group .form-group {
+      margin-bottom: 0;
+      min-width: 170px;
+    }
+
+    .report-export-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .print-header {
+      border-bottom: 2px solid #0f766e;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .print-header h3 {
+      font-size: 1.35rem;
+      margin-bottom: 2px;
       color: var(--text);
-      white-space: pre-wrap;
-      margin-top: 10px;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 16px;
+    }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    .report-table th,
+    .report-table td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    .report-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .report-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .report-table tfoot td {
+      background: #f0fdfa;
+      font-weight: 700;
+      border-top: 2px solid var(--primary);
+    }
+
+    /* Simple CSS Bar Chart for Monthly Report */
+    .month-bar-track {
+      width: 100%;
+      min-width: 110px;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .month-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
     }
 
     /* Modal Popup */
@@ -1117,6 +1243,63 @@
       gap: 10px;
       margin-top: 20px;
       flex-wrap: wrap;
+    }
+
+    /* Clean Print / Save-as-PDF Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 12pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .topbar,
+      .nav-wrap,
+      .no-print,
+      .modal-backdrop,
+      .toast,
+      #loading-screen,
+      #login-screen {
+        display: none !important;
+      }
+
+      .main-container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 8px !important;
+      }
+
+      .stat-card {
+        padding: 10px !important;
+      }
+
+      .stat-value {
+        font-size: 1.35rem !important;
+      }
+
+      .report-table th,
+      .report-table td {
+        padding: 7px 8px !important;
+        font-size: 10pt !important;
+      }
+
+      tr {
+        page-break-inside: avoid;
+      }
     }
   </style>
 </head>
@@ -1232,9 +1415,9 @@
               <h3>🔔 Send Tomorrow's Reminders</h3>
               <p>One-tap WhatsApp &amp; EmailJS reminders for tomorrow's list.</p>
             </button>
-            <button class="quick-tile" type="button" data-jump="calendar">
-              <h3>🗓️ Open Calendar</h3>
-              <p>View today's schedule or switch to the full week view.</p>
+            <button class="quick-tile" type="button" data-jump="reports">
+              <h3>📊 View Clinic Reports</h3>
+              <p>Print daily schedules, monthly totals, or export to Excel CSV.</p>
             </button>
           </div>
         </div>
@@ -1403,7 +1586,7 @@
         </div>
       </section>
 
-      <!-- REMINDERS TAB (STEP 5) -->
+      <!-- REMINDERS TAB -->
       <section id="tab-reminders" class="tab-panel hidden">
         <div class="card">
           <div class="section-header">
@@ -1429,7 +1612,7 @@
                 <input type="text" id="set-clinic-name" placeholder="SmileCare Dental Clinic" />
               </div>
               <div class="form-group">
-                <label for="set-clinic-phone">Clinic Phone (Shown in Reminders)</label>
+                <label for="set-clinic-phone">Clinic Phone (Shown in Reminders &amp; Reports)</label>
                 <input type="tel" id="set-clinic-phone" placeholder="e.g., +91 98765 00000" />
               </div>
             </div>
@@ -1488,11 +1671,82 @@
         </div>
       </section>
 
-      <!-- PLACEHOLDER TAB (Step 6) -->
+      <!-- REPORTS TAB (STEP 6) -->
       <section id="tab-reports" class="tab-panel hidden">
         <div class="card">
-          <h2>📊 Clinic Reports</h2>
-          <p class="muted">Ready to build in <strong>Step 6</strong>: daily list, patient directory, monthly counts, missed/cancelled summary, print/PDF and CSV export.</p>
+          <div class="section-header no-print">
+            <div>
+              <h2>📊 Clinic Reports</h2>
+              <p class="muted">Generate printable PDFs or Excel-ready CSV spreadsheets from your live clinic records.</p>
+            </div>
+          </div>
+
+          <!-- 4 Report Selector Buttons -->
+          <div class="report-switcher no-print" role="group" aria-label="Choose Report Type">
+            <button type="button" class="report-type-btn active" data-report="daily">📅 Daily Appointments</button>
+            <button type="button" class="report-type-btn" data-report="patients">👥 Patient List</button>
+            <button type="button" class="report-type-btn" data-report="monthly">📈 Appointments / Month</button>
+            <button type="button" class="report-type-btn" data-report="missed">⚠️ Missed &amp; Cancelled</button>
+          </div>
+
+          <!-- Filters & Export Buttons -->
+          <div class="report-controls-bar no-print">
+            <div class="report-filter-group">
+              <!-- Daily Filter -->
+              <div id="rep-filter-daily" class="form-group">
+                <label for="rep-daily-date">Select Date</label>
+                <input type="date" id="rep-daily-date" />
+              </div>
+
+              <!-- Patients Filter -->
+              <div id="rep-filter-patients" class="form-group hidden" style="min-width: 240px;">
+                <label for="rep-patient-search">Filter Patients (Optional)</label>
+                <input type="search" id="rep-patient-search" placeholder="Name, phone, or notes..." />
+              </div>
+
+              <!-- Monthly Filter -->
+              <div id="rep-filter-monthly" class="form-group hidden">
+                <label for="rep-monthly-year">Select Year</label>
+                <select id="rep-monthly-year"></select>
+              </div>
+
+              <!-- Missed / Cancelled Filters -->
+              <div id="rep-filter-missed-month" class="form-group hidden">
+                <label for="rep-missed-month">Time Period</label>
+                <select id="rep-missed-month"></select>
+              </div>
+              <div id="rep-filter-missed-status" class="form-group hidden">
+                <label for="rep-missed-status">Show Status</label>
+                <select id="rep-missed-status">
+                  <option value="both">Missed &amp; Cancelled</option>
+                  <option value="missed">Missed Only</option>
+                  <option value="cancelled">Cancelled Only</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="report-export-group">
+              <button type="button" id="rep-print-btn" class="btn btn-primary">🖨️ Print / Save as PDF</button>
+              <button type="button" id="rep-csv-btn" class="btn btn-outline">📥 Download CSV (Excel)</button>
+            </div>
+          </div>
+
+          <!-- Printable Report Sheet -->
+          <div id="report-print-area">
+            <div class="print-header">
+              <div>
+                <h3 id="rep-sheet-clinic">SmileCare Dental Clinic</h3>
+                <p id="rep-sheet-title" style="font-weight: 700; color: var(--primary); font-size: 1.05rem;"></p>
+              </div>
+              <div style="text-align: right; font-size: 0.86rem;" class="muted">
+                <div id="rep-sheet-phone"></div>
+                <div id="rep-sheet-generated"></div>
+              </div>
+            </div>
+
+            <div id="report-summary-row" class="stats-row" style="margin-top: 0;"></div>
+            <div id="report-table-wrap" class="table-scroll"></div>
+          </div>
         </div>
       </section>
     </main>
@@ -1676,6 +1930,11 @@
       appId: "1:796953318444:web:56a017c5b73889bd55ad89"
     };
 
+    const MONTH_NAMES = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+
     // App State
     let auth = null;
     let db = null;
@@ -1685,7 +1944,9 @@
     let selectedPatientId = null;
     let calendarView = "day";
     let calendarDate = todayISO();
-    let reminderDate = addDaysISO(todayISO(), 1); // Defaults to Tomorrow
+    let reminderDate = addDaysISO(todayISO(), 1);
+    let activeReport = "daily"; // daily | patients | monthly | missed
+    let lastReportExport = { filename: "clinic-report.csv", headers: [], rows: [] };
     let unsubscribePatients = null;
     let unsubscribeAppointments = null;
     let unsubscribeSettings = null;
@@ -1770,6 +2031,25 @@
     const remindersListContainer = document.getElementById("reminders-list-container");
     const sendAllEmailsBtn = document.getElementById("send-all-emails-btn");
 
+    // Reports Elements
+    const reportTypeButtons = document.querySelectorAll(".report-type-btn");
+    const repFilterDaily = document.getElementById("rep-filter-daily");
+    const repFilterPatients = document.getElementById("rep-filter-patients");
+    const repFilterMonthly = document.getElementById("rep-filter-monthly");
+    const repFilterMissedMonth = document.getElementById("rep-filter-missed-month");
+    const repFilterMissedStatus = document.getElementById("rep-filter-missed-status");
+    const repDailyDate = document.getElementById("rep-daily-date");
+    const repPatientSearch = document.getElementById("rep-patient-search");
+    const repMonthlyYear = document.getElementById("rep-monthly-year");
+    const repMissedMonth = document.getElementById("rep-missed-month");
+    const repMissedStatus = document.getElementById("rep-missed-status");
+    const repSheetClinic = document.getElementById("rep-sheet-clinic");
+    const repSheetTitle = document.getElementById("rep-sheet-title");
+    const repSheetPhone = document.getElementById("rep-sheet-phone");
+    const repSheetGenerated = document.getElementById("rep-sheet-generated");
+    const reportSummaryRow = document.getElementById("report-summary-row");
+    const reportTableWrap = document.getElementById("report-table-wrap");
+
     // =====================================================
     // DATE, TIME & HELPER FUNCTIONS
     // =====================================================
@@ -1849,6 +2129,13 @@
       });
     }
 
+    function formatMonthLabel(ym) {
+      const parts = (ym || "").split("-");
+      if (parts.length !== 2) return ym;
+      const monthIndex = Number(parts[1]) - 1;
+      return `${MONTH_NAMES[monthIndex] || parts[1]} ${parts[0]}`;
+    }
+
     function calculateAge(isoDate) {
       if (!isoDate) return "";
       const parts = isoDate.split("-");
@@ -1920,10 +2207,8 @@
     function cleanWhatsAppNumber(rawPhone) {
       let digits = String(rawPhone || "").replace(/\D/g, "");
       if (!digits) return "";
-      // Strip leading 0 (common in local numbers like 09876543210)
       digits = digits.replace(/^0+/, "");
       const cc = String(clinicSettings.defaultCountryCode || "").replace(/\D/g, "");
-      // If 10-digit local number and country code is configured, prepend country code
       if (digits.length === 10 && cc) {
         digits = cc + digits;
       }
@@ -1948,10 +2233,38 @@
       return msg;
     }
 
+    function csvEscape(value) {
+      const str = String(value == null ? "" : value);
+      if (/[",\r\n]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    }
+
+    function downloadCSV(filename, headers, rows) {
+      const lines = [
+        headers.map(csvEscape).join(","),
+        ...rows.map((row) => row.map(csvEscape).join(","))
+      ];
+      // Add UTF-8 BOM so Excel opens special symbols cleanly
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], {
+        type: "text/csv;charset=utf-8;"
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
     // =====================================================
     // FIREBASE INITIALIZATION & AUTH
     // =====================================================
     applyClinicBranding();
+    repDailyDate.value = todayISO();
 
     const isConfigMissing =
       !firebaseConfig.apiKey ||
@@ -1975,6 +2288,7 @@
           staffEmailDisplay.textContent = user.email;
           calDatePicker.value = calendarDate;
           remDatePicker.value = reminderDate;
+          if (!repDailyDate.value) repDailyDate.value = todayISO();
           startLiveSync();
         } else {
           stopAllSyncAndClearData();
@@ -2005,10 +2319,9 @@
           applyClinicBranding();
           populateSettingsForm();
           renderReminders();
+          renderReports();
         },
-        () => {
-          // Non-fatal; fallback to defaults
-        }
+        () => {}
       );
 
       unsubscribePatients = onSnapshot(
@@ -2069,6 +2382,8 @@
       }
       renderCalendar();
       renderReminders();
+      populateReportSelectors();
+      renderReports();
     }
 
     function stopAllSyncAndClearData() {
@@ -2094,6 +2409,8 @@
       calendarContent.innerHTML = "";
       dashTodayList.innerHTML = "";
       remindersListContainer.innerHTML = "";
+      reportSummaryRow.innerHTML = "";
+      reportTableWrap.innerHTML = "";
       statTodayAppts.textContent = "0";
       statTomorrowAppts.textContent = "0";
       statTotalPatients.textContent = "0";
@@ -2166,6 +2483,10 @@
       }
       if (tabName === "reminders") {
         renderReminders();
+      }
+      if (tabName === "reports") {
+        populateReportSelectors();
+        renderReports();
       }
     }
 
@@ -3136,6 +3457,7 @@
         clinicSettings = { ...clinicSettings, ...updated };
         applyClinicBranding();
         renderReminders();
+        renderReports();
         reminderSettingsForm.classList.add("hidden");
         showToast("Clinic & EmailJS settings saved");
       } catch (err) {
@@ -3302,7 +3624,6 @@
     }
 
     remindersListContainer.addEventListener("click", async (e) => {
-      // 1. WhatsApp click-to-chat button
       const waBtn = e.target.closest("[data-send-wa]");
       if (waBtn) {
         const appt = appointments.find((a) => a.id === waBtn.dataset.sendWa);
@@ -3329,7 +3650,6 @@
         return;
       }
 
-      // 2. Single EmailJS send button
       const emailBtn = e.target.closest("[data-send-email]");
       if (emailBtn) {
         const appt = appointments.find((a) => a.id === emailBtn.dataset.sendEmail);
@@ -3352,7 +3672,6 @@
       }
     });
 
-    // Bulk Send All Pending Emails for Selected Date
     sendAllEmailsBtn.addEventListener("click", async () => {
       if (!isEmailJSConfigured()) {
         reminderSettingsForm.classList.remove("hidden");
@@ -3401,6 +3720,519 @@
 
       renderReminders();
     });
+
+    // =====================================================
+    // REPORTS TAB (DAILY, PATIENTS, MONTHLY, MISSED/CANCELLED)
+    // =====================================================
+    function populateReportSelectors() {
+      const currentYear = String(new Date().getFullYear());
+      const currentMonth = todayISO().slice(0, 7);
+
+      // Years list for Monthly report
+      const yearSet = new Set([currentYear]);
+      appointments.forEach((a) => {
+        if (a.date && a.date.length >= 4) yearSet.add(a.date.slice(0, 4));
+      });
+      const years = Array.from(yearSet).sort((a, b) => b.localeCompare(a));
+      const prevYear = repMonthlyYear.value || currentYear;
+      repMonthlyYear.innerHTML = years
+        .map((y) => `<option value="${escapeHtml(y)}">${escapeHtml(y)}</option>`)
+        .join("");
+      repMonthlyYear.value = years.includes(prevYear) ? prevYear : years[0];
+
+      // Months list for Missed & Cancelled report
+      const monthSet = new Set([currentMonth]);
+      appointments.forEach((a) => {
+        if (a.date && a.date.length >= 7) monthSet.add(a.date.slice(0, 7));
+      });
+      const months = Array.from(monthSet).sort((a, b) => b.localeCompare(a));
+      const prevMonth = repMissedMonth.value || "all";
+      repMissedMonth.innerHTML =
+        `<option value="all">All Time</option>` +
+        months
+          .map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(formatMonthLabel(m))}</option>`)
+          .join("");
+      repMissedMonth.value =
+        prevMonth === "all" || months.includes(prevMonth) ? prevMonth : "all";
+    }
+
+    function updateReportFilterVisibility() {
+      reportTypeButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.report === activeReport);
+      });
+      repFilterDaily.classList.toggle("hidden", activeReport !== "daily");
+      repFilterPatients.classList.toggle("hidden", activeReport !== "patients");
+      repFilterMonthly.classList.toggle("hidden", activeReport !== "monthly");
+      repFilterMissedMonth.classList.toggle("hidden", activeReport !== "missed");
+      repFilterMissedStatus.classList.toggle("hidden", activeReport !== "missed");
+    }
+
+    reportTypeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeReport = btn.dataset.report;
+        updateReportFilterVisibility();
+        renderReports();
+      });
+    });
+
+    repDailyDate.addEventListener("change", renderReports);
+    repPatientSearch.addEventListener("input", renderReports);
+    repMonthlyYear.addEventListener("change", renderReports);
+    repMissedMonth.addEventListener("change", renderReports);
+    repMissedStatus.addEventListener("change", renderReports);
+
+    document.getElementById("rep-print-btn").addEventListener("click", () => {
+      renderReports(); // refresh timestamp before printing
+      window.print();
+    });
+
+    document.getElementById("rep-csv-btn").addEventListener("click", () => {
+      if (!lastReportExport.headers.length) return;
+      downloadCSV(
+        lastReportExport.filename,
+        lastReportExport.headers,
+        lastReportExport.rows
+      );
+      showToast("Downloaded " + lastReportExport.filename);
+    });
+
+    function setReportHeader(titleText) {
+      repSheetClinic.textContent = clinicSettings.clinicName || DEFAULT_SETTINGS.clinicName;
+      repSheetTitle.textContent = titleText;
+      repSheetPhone.textContent = clinicSettings.clinicPhone
+        ? `Clinic Phone: ${clinicSettings.clinicPhone}`
+        : "";
+      repSheetGenerated.textContent = `Generated: ${new Date().toLocaleString()}`;
+    }
+
+    function renderSummaryCards(items) {
+      reportSummaryRow.innerHTML = items
+        .map(
+          (item) => `
+            <div class="stat-card">
+              <div class="stat-label">${escapeHtml(item.label)}</div>
+              <div class="stat-value" style="${item.color ? "color:" + item.color : ""}">${escapeHtml(item.value)}</div>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function renderReports() {
+      updateReportFilterVisibility();
+      if (activeReport === "daily") renderDailyReport();
+      else if (activeReport === "patients") renderPatientsReport();
+      else if (activeReport === "monthly") renderMonthlyReport();
+      else if (activeReport === "missed") renderMissedCancelledReport();
+    }
+
+    // 1. Daily Appointments Report
+    function renderDailyReport() {
+      const targetDate = repDailyDate.value || todayISO();
+      setReportHeader(`Daily Appointments Report — ${formatLongDate(targetDate)}`);
+
+      const list = appointments.filter((a) => a.date === targetDate);
+      const completed = list.filter((a) => a.status === "completed").length;
+      const scheduled = list.filter((a) => (a.status || "scheduled") === "scheduled").length;
+      const missedCancelled = list.filter((a) => a.status === "missed" || a.status === "cancelled").length;
+
+      renderSummaryCards([
+        { label: "Total Bookings", value: list.length },
+        { label: "Scheduled", value: scheduled, color: "var(--info)" },
+        { label: "Completed", value: completed, color: "var(--success)" },
+        { label: "Missed / Cancelled", value: missedCancelled, color: "var(--danger)" }
+      ]);
+
+      const headers = ["Date", "Start Time", "End Time", "Duration (min)", "Patient Name", "Phone", "Reason", "Status", "Notes"];
+      const rows = list.map((a) => {
+        const pt = getPatientForAppt(a);
+        const endTime = a.endTime || minutesToHHMM(timeToMinutes(a.startTime) + (Number(a.duration) || 30));
+        return [
+          a.date || "",
+          formatTime12(a.startTime),
+          formatTime12(endTime),
+          a.duration || 30,
+          pt.name,
+          pt.phone,
+          a.reason || "",
+          a.status || "scheduled",
+          a.notes || ""
+        ];
+      });
+
+      lastReportExport = {
+        filename: `daily-appointments-${targetDate}.csv`,
+        headers,
+        rows
+      };
+
+      if (list.length === 0) {
+        reportTableWrap.innerHTML = `
+          <div class="empty-state" style="margin-top: 12px;">
+            <p>No appointments found for <strong>${escapeHtml(formatDisplayDate(targetDate))}</strong>.</p>
+          </div>
+        `;
+        return;
+      }
+
+      reportTableWrap.innerHTML = `
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Patient</th>
+              <th>Phone</th>
+              <th>Reason / Treatment</th>
+              <th>Status</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list
+              .map((a) => {
+                const pt = getPatientForAppt(a);
+                const endTime = a.endTime || minutesToHHMM(timeToMinutes(a.startTime) + (Number(a.duration) || 30));
+                const st = a.status || "scheduled";
+                return `
+                  <tr>
+                    <td style="white-space: nowrap;"><strong>${escapeHtml(formatTime12(a.startTime))}</strong> – ${escapeHtml(formatTime12(endTime))}</td>
+                    <td><strong>${escapeHtml(pt.name)}</strong></td>
+                    <td style="white-space: nowrap;">${escapeHtml(pt.phone || "—")}</td>
+                    <td>${escapeHtml(a.reason || "—")}</td>
+                    <td><span class="status-pill status-${escapeHtml(st)}">${escapeHtml(st)}</span></td>
+                    <td>${escapeHtml(a.notes || "—")}</td>
+                  </tr>
+                `;
+              })
+              .join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // 2. Patient List Report
+    function renderPatientsReport() {
+      const term = repPatientSearch.value.trim().toLowerCase();
+      const filtered = patients.filter((p) => {
+        if (!term) return true;
+        return (
+          (p.name || "").toLowerCase().includes(term) ||
+          (p.phone || "").toLowerCase().includes(term) ||
+          (p.email || "").toLowerCase().includes(term) ||
+          (p.notes || "").toLowerCase().includes(term)
+        );
+      });
+
+      setReportHeader(
+        term
+          ? `Patient Directory Report (Filtered: "${repPatientSearch.value.trim()}")`
+          : "Full Patient Directory Report"
+      );
+
+      const withEmail = filtered.filter((p) => Boolean((p.email || "").trim())).length;
+      const withNotes = filtered.filter((p) => Boolean((p.notes || "").trim())).length;
+      const totalTreatments = filtered.reduce(
+        (sum, p) => sum + (Array.isArray(p.treatments) ? p.treatments.length : 0),
+        0
+      );
+
+      renderSummaryCards([
+        { label: "Patients Listed", value: filtered.length },
+        { label: "With Email", value: withEmail, color: "var(--info)" },
+        { label: "Medical Notes / Alerts", value: withNotes, color: "var(--warning)" },
+        { label: "Total Treatments", value: totalTreatments, color: "var(--success)" }
+      ]);
+
+      const headers = ["Full Name", "Phone", "Email", "Date of Birth", "Age", "Treatments Count", "Last Treatment", "Medical Notes"];
+      const rows = filtered.map((p) => {
+        const trs = Array.isArray(p.treatments) ? [...p.treatments] : [];
+        trs.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+        const lastTr = trs.length > 0 ? `${trs[0].date || ""} - ${trs[0].procedure || ""}` : "";
+        return [
+          p.name || "",
+          p.phone || "",
+          p.email || "",
+          p.dob || "",
+          calculateAge(p.dob),
+          trs.length,
+          lastTr,
+          p.notes || ""
+        ];
+      });
+
+      lastReportExport = {
+        filename: `patient-list-${todayISO()}.csv`,
+        headers,
+        rows
+      };
+
+      if (filtered.length === 0) {
+        reportTableWrap.innerHTML = `
+          <div class="empty-state" style="margin-top: 12px;">
+            <p>No patients matched this report filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      reportTableWrap.innerHTML = `
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Full Name</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>DOB / Age</th>
+              <th>Treatments</th>
+              <th>Medical Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered
+              .map((p, idx) => {
+                const trCount = Array.isArray(p.treatments) ? p.treatments.length : 0;
+                const age = calculateAge(p.dob);
+                const dobText = p.dob
+                  ? `${formatDisplayDate(p.dob)}${age ? " (" + age + ")" : ""}`
+                  : "—";
+                return `
+                  <tr>
+                    <td>${idx + 1}</td>
+                    <td><strong>${escapeHtml(p.name)}</strong></td>
+                    <td style="white-space: nowrap;">${escapeHtml(p.phone || "—")}</td>
+                    <td>${escapeHtml(p.email || "—")}</td>
+                    <td style="white-space: nowrap;">${escapeHtml(dobText)}</td>
+                    <td>${trCount}</td>
+                    <td>${escapeHtml(p.notes || "—")}</td>
+                  </tr>
+                `;
+              })
+              .join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // 3. Appointments per Month Report
+    function renderMonthlyReport() {
+      const year = repMonthlyYear.value || String(new Date().getFullYear());
+      setReportHeader(`Appointments per Month — ${year}`);
+
+      const monthsData = MONTH_NAMES.map((name, idx) => ({
+        monthKey: `${year}-${String(idx + 1).padStart(2, "0")}`,
+        monthName: name,
+        total: 0,
+        scheduled: 0,
+        completed: 0,
+        missed: 0,
+        cancelled: 0
+      }));
+
+      appointments.forEach((a) => {
+        if (!a.date || !a.date.startsWith(year + "-")) return;
+        const mIdx = Number(a.date.slice(5, 7)) - 1;
+        if (mIdx < 0 || mIdx > 11) return;
+        const bucket = monthsData[mIdx];
+        bucket.total++;
+        const st = a.status || "scheduled";
+        if (st === "completed") bucket.completed++;
+        else if (st === "missed") bucket.missed++;
+        else if (st === "cancelled") bucket.cancelled++;
+        else bucket.scheduled++;
+      });
+
+      const yearTotals = monthsData.reduce(
+        (acc, m) => ({
+          total: acc.total + m.total,
+          scheduled: acc.scheduled + m.scheduled,
+          completed: acc.completed + m.completed,
+          missed: acc.missed + m.missed,
+          cancelled: acc.cancelled + m.cancelled
+        }),
+        { total: 0, scheduled: 0, completed: 0, missed: 0, cancelled: 0 }
+      );
+
+      const maxMonthTotal = Math.max(1, ...monthsData.map((m) => m.total));
+
+      renderSummaryCards([
+        { label: `Total in ${year}`, value: yearTotals.total },
+        { label: "Completed", value: yearTotals.completed, color: "var(--success)" },
+        { label: "Scheduled", value: yearTotals.scheduled, color: "var(--info)" },
+        { label: "Missed + Cancelled", value: yearTotals.missed + yearTotals.cancelled, color: "var(--danger)" }
+      ]);
+
+      const headers = ["Month", "Total Appointments", "Scheduled", "Completed", "Missed", "Cancelled"];
+      const rows = monthsData.map((m) => [
+        `${m.monthName} ${year}`,
+        m.total,
+        m.scheduled,
+        m.completed,
+        m.missed,
+        m.cancelled
+      ]);
+      rows.push([
+        `TOTAL (${year})`,
+        yearTotals.total,
+        yearTotals.scheduled,
+        yearTotals.completed,
+        yearTotals.missed,
+        yearTotals.cancelled
+      ]);
+
+      lastReportExport = {
+        filename: `monthly-appointments-${year}.csv`,
+        headers,
+        rows
+      };
+
+      reportTableWrap.innerHTML = `
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Total</th>
+              <th>Volume</th>
+              <th>Scheduled</th>
+              <th>Completed</th>
+              <th>Missed</th>
+              <th>Cancelled</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${monthsData
+              .map((m) => {
+                const pct = Math.round((m.total / maxMonthTotal) * 100);
+                return `
+                  <tr>
+                    <td><strong>${escapeHtml(m.monthName)}</strong></td>
+                    <td><strong>${m.total}</strong></td>
+                    <td>
+                      <div class="month-bar-track" aria-label="${m.total} appointments">
+                        <div class="month-bar-fill" style="width: ${pct}%;"></div>
+                      </div>
+                    </td>
+                    <td>${m.scheduled}</td>
+                    <td style="color: var(--success); font-weight: 600;">${m.completed}</td>
+                    <td style="color: var(--warning); font-weight: 600;">${m.missed}</td>
+                    <td style="color: var(--danger); font-weight: 600;">${m.cancelled}</td>
+                  </tr>
+                `;
+              })
+              .join("")}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>TOTAL (${escapeHtml(year)})</td>
+              <td>${yearTotals.total}</td>
+              <td></td>
+              <td>${yearTotals.scheduled}</td>
+              <td>${yearTotals.completed}</td>
+              <td>${yearTotals.missed}</td>
+              <td>${yearTotals.cancelled}</td>
+            </tr>
+          </tfoot>
+        </table>
+      `;
+    }
+
+    // 4. Missed & Cancelled Report
+    function renderMissedCancelledReport() {
+      const period = repMissedMonth.value || "all";
+      const statusMode = repMissedStatus.value || "both";
+      const periodLabel = period === "all" ? "All Time" : formatMonthLabel(period);
+
+      setReportHeader(`Missed & Cancelled Appointments — ${periodLabel}`);
+
+      const periodAppts = appointments.filter((a) => {
+        if (period === "all") return true;
+        return (a.date || "").startsWith(period + "-");
+      });
+
+      const missedCount = periodAppts.filter((a) => a.status === "missed").length;
+      const cancelledCount = periodAppts.filter((a) => a.status === "cancelled").length;
+      const combinedCount = missedCount + cancelledCount;
+      const rate = periodAppts.length > 0
+        ? Math.round((combinedCount / periodAppts.length) * 100) + "%"
+        : "0%";
+
+      const list = periodAppts
+        .filter((a) => {
+          if (statusMode === "missed") return a.status === "missed";
+          if (statusMode === "cancelled") return a.status === "cancelled";
+          return a.status === "missed" || a.status === "cancelled";
+        })
+        .sort((a, b) => (b.date + b.startTime).localeCompare(a.date + a.startTime));
+
+      renderSummaryCards([
+        { label: "Total Shown", value: list.length, color: "var(--danger)" },
+        { label: "Missed (No-Show)", value: missedCount, color: "var(--warning)" },
+        { label: "Cancelled", value: cancelledCount, color: "var(--danger)" },
+        { label: "Missed/Cancel Rate", value: rate, color: "var(--muted)" }
+      ]);
+
+      const headers = ["Date", "Time", "Patient Name", "Phone", "Email", "Reason", "Status", "Notes"];
+      const rows = list.map((a) => {
+        const pt = getPatientForAppt(a);
+        return [
+          a.date || "",
+          formatTime12(a.startTime),
+          pt.name,
+          pt.phone,
+          pt.email,
+          a.reason || "",
+          a.status || "",
+          a.notes || ""
+        ];
+      });
+
+      lastReportExport = {
+        filename: `missed-cancelled-${period}.csv`,
+        headers,
+        rows
+      };
+
+      if (list.length === 0) {
+        reportTableWrap.innerHTML = `
+          <div class="empty-state" style="margin-top: 12px;">
+            <p>Great news—no missed or cancelled appointments found for <strong>${escapeHtml(periodLabel)}</strong>.</p>
+          </div>
+        `;
+        return;
+      }
+
+      reportTableWrap.innerHTML = `
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Date &amp; Time</th>
+              <th>Patient</th>
+              <th>Phone (To Rebook)</th>
+              <th>Reason</th>
+              <th>Status</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list
+              .map((a) => {
+                const pt = getPatientForAppt(a);
+                return `
+                  <tr>
+                    <td style="white-space: nowrap;"><strong>${escapeHtml(formatDisplayDate(a.date))}</strong><br /><span class="muted">${escapeHtml(formatTime12(a.startTime))}</span></td>
+                    <td><strong>${escapeHtml(pt.name)}</strong></td>
+                    <td style="white-space: nowrap;">${escapeHtml(pt.phone || "—")}</td>
+                    <td>${escapeHtml(a.reason || "—")}</td>
+                    <td><span class="status-pill status-${escapeHtml(a.status)}">${escapeHtml(a.status)}</span></td>
+                    <td>${escapeHtml(a.notes || "—")}</td>
+                  </tr>
+                `;
+              })
+              .join("")}
+          </tbody>
+        </table>
+      `;
+    }
   </script>
 </body>
 </html>
